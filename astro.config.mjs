@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://yourdomain.in',
+  site: 'https://sarkariformtools.com',
   vite: {
     plugins: [tailwindcss()],
   },

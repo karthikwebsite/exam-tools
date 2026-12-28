@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { EXAM_PRESETS } from '../data/exams';
+import PhotoResizerTool from '../components/PhotoResizerTool.astro';
+---
+
+<Layout
+  title="SarkariFormTools — Exam Photo Resizer & Form Prep Tools (20KB–50KB)"
+  description="Free online passport photo resizer for SSC, UPSC, RRB Railway, IBPS, NEET, and PAN Card forms with Name & Date strip."
+>
+  <!-- Hero Banner -->
+  <section class="bg-gradient-to-b from-blue-900 via-blue-800 to-indigo-900 text-white py-10 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block bg-blue-700/70 border border-blue-500/40 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+        SSC • UPSC • RRB • IBPS • NEET • PAN CARD
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        Sarkari Exam Photo Resizer & Form Prep Tool
+      </h1>
+      <p class="text-blue-100 mt-2.5 text-sm sm:text-base max-w-2xl mx-auto">
+        Resize passport photos, add Name & Date strips, and compress to exact KB limits in seconds — 100% private on your phone.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Resizer Card (Pulled slightly up into hero) -->
+  <main class="max-w-4xl mx-auto px-4 -mt-6">
+    <PhotoResizerTool preset={EXAM_PRESETS[0]} />
+
+    <!-- 15 pSEO Preset Grid -->
+    <section id="all-presets" class="mt-12">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold text-slate-900">
+          Select Your Exam or Portal Preset (15 Presets)
+        </h2>
+        <span class="text-xs text-slate-500 hidden sm:inline">Click any exam to auto-load exact rules</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+        {EXAM_PRESETS.map((exam) => (
+          <a
+            href={`/photo-resizer/${exam.slug}`}
+            class="group p-4 bg-white border border-slate-200 rounded-xl hover:border-blue-600 hover:shadow-md transition"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900 text-sm group-hover:text-blue-700 transition">
+                {exam.examName}
+              </span>
+              <span class="text-blue-600 text-xs font-bold">→</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-1.5">
+              {exam.dimensionLabel}
+            </div>
+            <div class="mt-2 inline-block text-[11px] font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">
+              {exam.minKb}–{exam.maxKb} KB
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>

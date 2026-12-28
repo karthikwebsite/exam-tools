@@ -1,0 +1,177 @@
+---
+import type { ExamPreset } from '../data/exams';
+
+interface Props {
+  preset: ExamPreset;
+}
+
+const { preset } = Astro.props;
+---
+
+<div
+  id="resizer-widget"
+  data-slug={preset.slug}
+  class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm"
+>
+  <label class="flex flex-col items-center justify-center border-2 border-dashed border-blue-400 bg-blue-50/50 rounded-lg p-6 cursor-pointer hover:bg-blue-50 transition">
+    <span id="upload-label" class="text-base font-semibold text-blue-700 text-center">
+      Tap to Upload Passport Photo (JPG / PNG)
+    </span>
+    <span class="text-xs text-slate-500 mt-1">
+      100% Private — Processed locally on your phone
+    </span>
+    <input id="photo-input" type="file" accept="image/*" class="hidden" />
+  </label>
+
+  <div class="grid grid-cols-3 gap-3 mt-5">
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Width (px)</label>
+      <input id="width-input" type="number" value={preset.widthPx} class="w-full mt-1 px-3 py-2 border rounded-md text-sm" />
+    </div>
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Height (px)</label>
+      <input id="height-input" type="number" value={preset.heightPx} class="w-full mt-1 px-3 py-2 border rounded-md text-sm" />
+    </div>
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Max Size (KB)</label>
+      <input id="kb-input" type="number" value={preset.targetKb} class="w-full mt-1 px-3 py-2 border rounded-md text-sm" />
+    </div>
+  </div>
+
+  <div class="mt-4 pt-4 border-t border-slate-100">
+    <label class="flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
+      <input id="strip-toggle" type="checkbox" checked={preset.requireNameDate} class="rounded text-blue-600" />
+      Add Candidate Name & Date on Photo (SSC / Railway Format)
+    </label>
+
+    <div id="strip-fields" class:list={["grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3", !preset.requireNameDate && "hidden"]}>
+      <input id="name-input" type="text" placeholder="Full Name (e.g. RAHUL SHARMA)" class="px-3 py-2 border rounded-md text-sm" />
+      <input id="date-input" type="text" placeholder="Date (e.g. 28-12-2026)" class="px-3 py-2 border rounded-md text-sm" />
+    </div>
+  </div>
+
+  <div id="result-box" class="hidden mt-6 p-4 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center">
+    <div id="size-stats" class="text-xs font-medium text-slate-600 mb-2"></div>
+    <img id="preview-img" alt="Resized exam photo preview" class="border shadow-sm max-h-56" />
+    <a
+      id="download-btn"
+      download={`${preset.slug}-ready.jpg`}
+      class="mt-4 w-full sm:w-auto text-center bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-lg shadow transition cursor-pointer"
+    >
+      Download Ready JPG
+    </a>
+  </div>
+</div>
+
+<script>
+  const photoInput = document.getElementById('photo-input') as HTMLInputElement;
+  const uploadLabel = document.getElementById('upload-label')!;
+  const widthInput = document.getElementById('width-input') as HTMLInputElement;
+  const heightInput = document.getElementById('height-input') as HTMLInputElement;
+  const kbInput = document.getElementById('kb-input') as HTMLInputElement;
+  const stripToggle = document.getElementById('strip-toggle') as HTMLInputElement;
+  const stripFields = document.getElementById('strip-fields')!;
+  const nameInput = document.getElementById('name-input') as HTMLInputElement;
+  const dateInput = document.getElementById('date-input') as HTMLInputElement;
+  const resultBox = document.getElementById('result-box')!;
+  const sizeStats = document.getElementById('size-stats')!;
+  const previewImg = document.getElementById('preview-img') as HTMLImageElement;
+  const downloadBtn = document.getElementById('download-btn') as HTMLAnchorElement;
+
+  let loadedImg: HTMLImageElement | null = null;
+  let originalKb = 0;
+
+  function renderPhoto() {
+    if (!loadedImg) return;
+    const width = Math.max(50, Number(widthInput.value) || 350);
+    const height = Math.max(50, Number(heightInput.value) || 450);
+    const targetKb = Math.max(5, Number(kbInput.value) || 40);
+    const addStrip = stripToggle.checked;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d')!;
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, width, height);
+
+    const stripHeight = addStrip ? Math.round(height * 0.16) : 0;
+    const photoHeight = height - stripHeight;
+
+    const scale = Math.max(width / loadedImg.width, photoHeight / loadedImg.height);
+    const drawW = loadedImg.width * scale;
+    const drawH = loadedImg.height * scale;
+    const offsetX = (width - drawW) / 2;
+    const offsetY = (photoHeight - drawH) / 2;
+
+    ctx.drawImage(loadedImg, offsetX, offsetY, drawW, drawH);
+
+    if (addStrip) {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, photoHeight, width, stripHeight);
+      ctx.fillStyle = '#000000';
+      const fontSize = Math.max(11, Math.round(stripHeight * 0.34));
+      ctx.font = `bold ${fontSize}px Arial, sans-serif`;
+      ctx.textAlign = 'center';
+
+      const nameVal = nameInput.value.trim();
+      const dateVal = dateInput.value.trim();
+      if (nameVal) {
+        ctx.fillText(nameVal.toUpperCase(), width / 2, photoHeight + fontSize + 2);
+      }
+      if (dateVal) {
+        ctx.fillText(`DOP: ${dateVal}`, width / 2, photoHeight + fontSize * 2 + 5);
+      }
+    }
+
+    let minQ = 0.05;
+    let maxQ = 0.98;
+    let bestDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+
+    for (let i = 0; i < 8; i++) {
+      const midQ = (minQ + maxQ) / 2;
+      const dataUrl = canvas.toDataURL('image/jpeg', midQ);
+      const sizeKb = Math.round((dataUrl.length * 3) / 4 / 1024);
+      if (sizeKb <= targetKb) {
+        bestDataUrl = dataUrl;
+        minQ = midQ;
+      } else {
+        maxQ = midQ;
+      }
+    }
+
+    const finalKb = Math.round((bestDataUrl.length * 3) / 4 / 1024);
+    previewImg.src = bestDataUrl;
+    downloadBtn.href = bestDataUrl;
+    downloadBtn.textContent = `Download Ready JPG (${finalKb} KB)`;
+    sizeStats.innerHTML = `Original: <span class="line-through">${originalKb} KB</span> → Ready: <span class="text-green-700 font-bold">${finalKb} KB</span> (${width}×${height} px)`;
+    resultBox.classList.remove('hidden');
+  }
+
+  photoInput.addEventListener('change', (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    originalKb = Math.round(file.size / 1024);
+    uploadLabel.textContent = `Selected: ${file.name} (Tap to change)`;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        loadedImg = img;
+        renderPhoto();
+      };
+      img.src = reader.result as string;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  stripToggle.addEventListener('change', () => {
+    stripFields.classList.toggle('hidden', !stripToggle.checked);
+    renderPhoto();
+  });
+
+  [widthInput, heightInput, kbInput, nameInput, dateInput].forEach((el) => {
+    el.addEventListener('input', renderPhoto);
+  });
+</script>

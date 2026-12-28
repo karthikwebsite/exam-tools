@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import { EXAM_PRESETS } from '../data/exams';
+import PhotoResizerTool from '../components/PhotoResizerTool.astro';
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sarkari Exam Photo Resizer & Form Prep Tools (20KB–50KB)</title>
+    <meta
+      name="description"
+      content="Free online passport photo resizer for SSC, UPSC, RRB Railway, IBPS, NEET, and PAN Card forms with Name & Date strip."
+    />
+  </head>
+  <body class="bg-slate-50 text-slate-900">
+    <main class="max-w-4xl mx-auto px-4 py-8">
+      <header class="text-center mb-8">
+        <h1 class="text-3xl font-extrabold text-slate-900">
+          Sarkari Exam Photo Resizer & Form Prep Tool
+        </h1>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+          Resize passport photos, add Name & Date strips, and compress to exact KB limits for Indian government exams.
+        </p>
+      </header>
+
+      <PhotoResizerTool preset={EXAM_PRESETS[0]} />
+
+      <section class="mt-10">
+        <h2 class="text-xl font-bold text-slate-800 mb-4">
+          Select Your Exam or Portal Preset (15 Presets)
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          {EXAM_PRESETS.map((exam) => (
+            <a
+              href={`/photo-resizer/${exam.slug}`}
+              class="p-4 bg-white border border-slate-200 rounded-lg hover:border-blue-500 shadow-sm transition"
+            >
+              <div class="font-bold text-slate-900 text-sm">{exam.examName}</div>
+              <div class="text-xs text-slate-500 mt-1">
+                {exam.dimensionLabel} • {exam.minKb}–{exam.maxKb}KB
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

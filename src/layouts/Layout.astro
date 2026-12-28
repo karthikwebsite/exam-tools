@@ -1,62 +1,87 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { EXAM_PRESETS } from '../data/exams';
-import PhotoResizerTool from '../components/PhotoResizerTool.astro';
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
 ---
 
-<Layout
-  title="SarkariFormTools — Exam Photo Resizer & Form Prep Tools (20KB–50KB)"
-  description="Free online passport photo resizer for SSC, UPSC, RRB Railway, IBPS, NEET, and PAN Card forms with Name & Date strip."
->
-  <!-- Hero Banner -->
-  <section class="bg-gradient-to-b from-blue-900 via-blue-800 to-indigo-900 text-white py-10 px-4">
-    <div class="max-w-4xl mx-auto text-center">
-      <span class="inline-block bg-blue-700/70 border border-blue-500/40 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full mb-3">
-        SSC • UPSC • RRB • IBPS • NEET • PAN CARD
-      </span>
-      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
-        Sarkari Exam Photo Resizer & Form Prep Tool
-      </h1>
-      <p class="text-blue-100 mt-2.5 text-sm sm:text-base max-w-2xl mx-auto">
-        Resize passport photos, add Name & Date strips, and compress to exact KB limits in seconds — 100% private on your phone.
-      </p>
-    </div>
-  </section>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-sans antialiased">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-xs">
+      <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-700 to-indigo-800 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              <circle cx="17" cy="6" r="2.5" fill="#F97316" stroke="none" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-extrabold text-lg tracking-tight text-slate-900">
+              Sarkari<span class="text-blue-700">Form</span>Tools
+            </span>
+            <span class="block text-[10px] font-medium text-slate-500 uppercase tracking-wider">
+              Exam Photo & Doc Suite
+            </span>
+          </div>
+        </a>
 
-  <!-- Main Resizer Card (Pulled slightly up into hero) -->
-  <main class="max-w-4xl mx-auto px-4 -mt-6">
-    <PhotoResizerTool preset={EXAM_PRESETS[0]} />
-
-    <!-- 15 pSEO Preset Grid -->
-    <section id="all-presets" class="mt-12">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-xl font-bold text-slate-900">
-          Select Your Exam or Portal Preset (15 Presets)
-        </h2>
-        <span class="text-xs text-slate-500 hidden sm:inline">Click any exam to auto-load exact rules</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
-        {EXAM_PRESETS.map((exam) => (
-          <a
-            href={`/photo-resizer/${exam.slug}`}
-            class="group p-4 bg-white border border-slate-200 rounded-xl hover:border-blue-600 hover:shadow-md transition"
-          >
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-slate-900 text-sm group-hover:text-blue-700 transition">
-                {exam.examName}
-              </span>
-              <span class="text-blue-600 text-xs font-bold">→</span>
-            </div>
-            <div class="text-xs text-slate-500 mt-1.5">
-              {exam.dimensionLabel}
-            </div>
-            <div class="mt-2 inline-block text-[11px] font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">
-              {exam.minKb}–{exam.maxKb} KB
-            </div>
+        <nav class="flex items-center gap-4 text-sm font-medium text-slate-600">
+          <a href="/" class="text-blue-700 font-semibold hover:text-blue-800">
+            Photo Resizer
           </a>
-        ))}
+          <a href="/#all-presets" class="hidden sm:inline hover:text-blue-700 transition">
+            Exam Presets
+          </a>
+          <span class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full font-semibold">
+            100% Free
+          </span>
+        </nav>
       </div>
-    </section>
-  </main>
-</Layout>
+    </header>
+
+    <div class="flex-1">
+      <slot />
+    </div>
+
+    <footer class="bg-slate-900 text-slate-300 mt-16 border-t border-slate-800">
+      <div class="max-w-5xl mx-auto px-4 py-10 grid grid-cols-1 sm:grid-cols-3 gap-8 text-sm">
+        <div>
+          <div class="font-bold text-white text-base">SarkariFormTools.com</div>
+          <p class="text-slate-400 text-xs mt-2 leading-relaxed">
+            Fast, privacy-first document preparation tools for Indian government exam aspirants. All photos and files are processed locally on your device and are never uploaded to any server.
+          </p>
+        </div>
+
+        <div>
+          <div class="font-semibold text-white mb-2">Popular Exam Presets</div>
+          <ul class="space-y-1.5 text-xs text-slate-400">
+            <li><a href="/photo-resizer/ssc-photo-resizer" class="hover:text-white">SSC Photo Resizer (20–50KB)</a></li>
+            <li><a href="/photo-resizer/upsc-photo-resizer" class="hover:text-white">UPSC Photo Resizer</a></li>
+            <li><a href="/photo-resizer/ibps-po-clerk-photo-resizer" class="hover:text-white">IBPS / SBI Photo Resizer</a></li>
+            <li><a href="/photo-resizer/pan-card-nsdl-photo-resizer" class="hover:text-white">NSDL PAN Card Photo Tool</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="font-semibold text-white mb-2">Privacy & Info</div>
+          <ul class="space-y-1.5 text-xs text-slate-400">
+            <li>Zero Server Uploads (100% Client-Side)</li>
+            <li>Made for Indian Aspirants</li>
+            <li>© {new Date().getFullYear()} SarkariFormTools.com</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -3,37 +3,79 @@ import '../styles/global.css';
 import Layout from '../layouts/Layout.astro';
 import { EXAM_PRESETS } from '../data/exams';
 import PhotoResizerTool from '../components/PhotoResizerTool.astro';
+
+const ALL_TOOLS = [
+  { num: '01', name: 'Exam Photo Resizer', desc: '20KB–50KB + Name & Date', href: '/#photo-tool' },
+  { num: '02', name: 'Signature Resizer', desc: '10KB–20KB + White Cleaner', href: '/signature-resizer' },
+  { num: '03', name: 'Target-KB PDF Compressor', desc: 'Shrink PDFs to 100–300KB', href: '/pdf-compressor' },
+  { num: '04', name: 'JPG to PDF Merger', desc: 'Combine marksheets to 1 PDF', href: '/jpg-to-pdf' },
+  { num: '05', name: 'Exam Age Calculator', desc: 'Exact age + OBC/SC/ST rules', href: '/age-calculator' },
+  { num: '06', name: 'Image Format Converter', desc: 'PNG / WEBP to JPG converter', href: '/image-converter' },
+  { num: '07', name: 'IBPS / SBI Declaration Tool', desc: '800×400 px & Thumb 240×240', href: '/declaration-resizer' },
+  { num: '08', name: 'Unlock Locked PDF', desc: 'Remove E-Aadhaar password', href: '/unlock-pdf' },
+  { num: '09', name: 'PDF Page Splitter', desc: 'Extract or delete PDF pages', href: '/split-pdf' },
+  { num: '10', name: 'CGPA & Marks Calculator', desc: 'CBSE, VTU, 10-point & Marks', href: '/cgpa-calculator' }
+];
 ---
 
 <Layout
-  title="SarkariFormTools — Exam Photo Resizer & Form Prep Tools (20KB–50KB)"
-  description="Free online passport photo resizer for SSC, UPSC, RRB Railway, IBPS, NEET, and PAN Card forms with Name & Date strip."
+  title="SarkariFormTools — 10 Free Exam Photo, Signature & PDF Form Prep Tools"
+  description="Resize exam photos (20–50KB), clean signatures (10–20KB), compress PDFs under 200KB, merge marksheets, and check exam age eligibility 100% locally."
 >
   <section class="bg-gradient-to-b from-blue-900 via-blue-800 to-indigo-900 text-white py-10 px-4">
     <div class="max-w-4xl mx-auto text-center">
       <span class="inline-block bg-blue-700/70 border border-blue-500/40 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full mb-3">
-        SSC • UPSC • RRB • IBPS • NEET • PAN CARD
+        10 FREE TOOLS • 100% PRIVATE ON YOUR PHONE
       </span>
       <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
-        Sarkari Exam Photo Resizer & Form Prep Tool
+        Sarkari Exam Photo & Document Prep Suite
       </h1>
       <p class="text-blue-100 mt-2.5 text-sm sm:text-base max-w-2xl mx-auto">
-        Resize passport photos, add Name & Date strips, and compress to exact KB limits in seconds — 100% private on your phone.
+        Resize photos, clean signatures, compress PDFs, and verify exam eligibility in seconds — zero server uploads.
       </p>
     </div>
   </section>
 
   <main class="max-w-4xl mx-auto px-4 -mt-6">
-    <PhotoResizerTool preset={EXAM_PRESETS[0]} />
+    <div id="photo-tool">
+      <PhotoResizerTool preset={EXAM_PRESETS[0]} />
+    </div>
 
-    <section id="all-presets" class="mt-12">
+    <section class="mt-12">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-xl font-bold text-slate-900">
-          Select Your Exam or Portal Preset (15 Presets)
-        </h2>
-        <span class="text-xs text-slate-500 hidden sm:inline">Click any exam to auto-load exact rules</span>
+        <h2 class="text-xl font-bold text-slate-900">Complete 10-Tool Form Prep Suite</h2>
+        <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+          All 10 Live
+        </span>
       </div>
 
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {ALL_TOOLS.map((tool) => (
+          <a
+            href={tool.href}
+            class="group flex items-center justify-between p-4 bg-white border border-slate-200 rounded-xl hover:border-blue-600 hover:shadow-md transition"
+          >
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 font-extrabold text-xs flex items-center justify-center shrink-0">
+                {tool.num}
+              </span>
+              <div>
+                <div class="font-bold text-slate-900 text-sm group-hover:text-blue-700 transition">
+                  {tool.name}
+                </div>
+                <div class="text-xs text-slate-500 mt-0.5">{tool.desc}</div>
+              </div>
+            </div>
+            <span class="text-blue-600 font-bold text-sm">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="all-presets" class="mt-12">
+      <h2 class="text-xl font-bold text-slate-900 mb-4">
+        Popular Exam Photo Presets (15 Presets)
+      </h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
         {EXAM_PRESETS.map((exam) => (
           <a
@@ -46,9 +88,7 @@ import PhotoResizerTool from '../components/PhotoResizerTool.astro';
               </span>
               <span class="text-blue-600 text-xs font-bold">→</span>
             </div>
-            <div class="text-xs text-slate-500 mt-1.5">
-              {exam.dimensionLabel}
-            </div>
+            <div class="text-xs text-slate-500 mt-1.5">{exam.dimensionLabel}</div>
             <div class="mt-2 inline-block text-[11px] font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">
               {exam.minKb}–{exam.maxKb} KB
             </div>

@@ -1,0 +1,167 @@
+---
+import type { PdfPreset } from '../data/pdfs';
+
+interface Props {
+  preset: PdfPreset;
+}
+
+const { preset } = Astro.props;
+---
+
+<div
+  id="pdf-widget"
+  data-slug={preset.slug}
+  class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm"
+>
+  <label class="flex flex-col items-center justify-center border-2 border-dashed border-emerald-500 bg-emerald-50/40 rounded-lg p-6 cursor-pointer hover:bg-emerald-50 transition">
+    <span id="pdf-upload-label" class="text-base font-semibold text-emerald-800 text-center">
+      Tap to Upload PDF Document (.pdf)
+    </span>
+    <span class="text-xs text-slate-500 mt-1 text-center">
+      Best for: {preset.docExamples} • 100% Private on your phone
+    </span>
+    <input id="pdf-input" type="file" accept="application/pdf" class="hidden" />
+  </label>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Target Max Size (KB)</label>
+      <input id="pdf-target-kb" type="number" value={preset.targetKb} class="w-full mt-1 px-3 py-2 border rounded-md text-sm" />
+    </div>
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Text Sharpness</label>
+      <select id="pdf-dpi" class="w-full mt-1 px-3 py-2 border rounded-md text-sm bg-white">
+        <option value="1.5" selected>Standard Clear (Recommended for Forms)</option>
+        <option value="2.0">High Text Sharpness (Small Fonts / Barcodes)</option>
+        <option value="1.15">Ultra-Compact (For Very Tight 50KB–100KB Limits)</option>
+      </select>
+    </div>
+  </div>
+
+  <button
+    id="pdf-compress-btn"
+    type="button"
+    class="mt-4 w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 px-4 rounded-lg shadow-xs transition cursor-pointer"
+  >
+    Compress PDF Now
+  </button>
+
+  <div id="pdf-status" class="hidden mt-4 text-center text-xs font-medium text-slate-600"></div>
+
+  <div id="pdf-result-box" class="hidden mt-5 p-4 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center">
+    <div id="pdf-stats" class="text-xs font-medium text-slate-700 mb-3 text-center"></div>
+    <a
+      id="pdf-download-btn"
+      download={`${preset.slug}-compressed.pdf`}
+      class="w-full sm:w-auto text-center bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-lg shadow transition cursor-pointer"
+    >
+      Download Compressed PDF
+    </a>
+  </div>
+</div>
+
+<script>
+  import * as pdfjsLib from 'pdfjs-dist';
+  import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.mjs?url';
+  import { PDFDocument } from 'pdf-lib';
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+
+  const pdfInput = document.getElementById('pdf-input') as HTMLInputElement;
+  const pdfUploadLabel = document.getElementById('pdf-upload-label')!;
+  const targetKbInput = document.getElementById('pdf-target-kb') as HTMLInputElement;
+  const dpiSelect = document.getElementById('pdf-dpi') as HTMLSelectElement;
+  const compressBtn = document.getElementById('pdf-compress-btn') as HTMLButtonElement;
+  const pdfStatus = document.getElementById('pdf-status')!;
+  const pdfResultBox = document.getElementById('pdf-result-box')!;
+  const pdfStats = document.getElementById('pdf-stats')!;
+  const pdfDownloadBtn = document.getElementById('pdf-download-btn') as HTMLAnchorElement;
+
+  let selectedFile: File | null = null;
+
+  pdfInput.addEventListener('change', (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    selectedFile = file;
+    const origKb = Math.round(file.size / 1024);
+    pdfUploadLabel.textContent = `Selected: ${file.name} (${origKb} KB)`;
+    compressPdf();
+  });
+
+  compressBtn.addEventListener('click', compressPdf);
+
+  async function buildPdfWithQuality(pageCanvases: HTMLCanvasElement[], quality: number): Promise<Uint8Array> {
+    const outPdf = await PDFDocument.create();
+    for (const canvas of pageCanvases) {
+      const jpgDataUrl = canvas.toDataURL('image/jpeg', quality);
+      const jpgBytes = await fetch(jpgDataUrl).then((r) => r.arrayBuffer());
+      const jpgImage = await outPdf.embedJpg(jpgBytes);
+      const page = outPdf.addPage([canvas.width, canvas.height]);
+      page.drawImage(jpgImage, { x: 0, y: 0, width: canvas.width, height: canvas.height });
+    }
+    return await outPdf.save();
+  }
+
+  async function compressPdf() {
+    if (!selectedFile) {
+      pdfStatus.textContent = 'Please select a PDF file first.';
+      pdfStatus.classList.remove('hidden');
+      return;
+    }
+
+    const origKb = Math.round(selectedFile.size / 1024);
+    const targetKb = Math.max(20, Number(targetKbInput.value) || 180);
+    const scale = Number(dpiSelect.value) || 1.5;
+
+    pdfResultBox.classList.add('hidden');
+    pdfStatus.textContent = 'Compressing PDF locally on your device...';
+    pdfStatus.classList.remove('hidden');
+
+    try {
+      const arrayBuffer = await selectedFile.arrayBuffer();
+      const srcPdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const pageCanvases: HTMLCanvasElement[] = [];
+
+      for (let pageNum = 1; pageNum <= srcPdf.numPages; pageNum++) {
+        const page = await srcPdf.getPage(pageNum);
+        const viewport = page.getViewport({ scale });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(viewport.width);
+        canvas.height = Math.round(viewport.height);
+        const ctx = canvas.getContext('2d')!;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        pageCanvases.push(canvas);
+      }
+
+      let minQ = 0.12;
+      let maxQ = 0.92;
+      let bestBytes = await buildPdfWithQuality(pageCanvases, 0.5);
+
+      for (let i = 0; i < 6; i++) {
+        const midQ = (minQ + maxQ) / 2;
+        const testBytes = await buildPdfWithQuality(pageCanvases, midQ);
+        const testKb = Math.round(testBytes.byteLength / 1024);
+        if (testKb <= targetKb) {
+          bestBytes = testBytes;
+          minQ = midQ;
+        } else {
+          maxQ = midQ;
+        }
+      }
+
+      const finalKb = Math.max(1, Math.round(bestBytes.byteLength / 1024));
+      const blob = new Blob([bestBytes], { type: 'application/pdf' });
+      const blobUrl = URL.createObjectURL(blob);
+
+      pdfDownloadBtn.href = blobUrl;
+      pdfDownloadBtn.textContent = `Download Compressed PDF (${finalKb} KB)`;
+      pdfStats.innerHTML = `Original: <span class="line-through">${origKb} KB</span> → Ready: <span class="text-green-700 font-bold">${finalKb} KB</span> (${srcPdf.numPages} page${srcPdf.numPages > 1 ? 's' : ''})`;
+      pdfStatus.classList.add('hidden');
+      pdfResultBox.classList.remove('hidden');
+    } catch (err) {
+      pdfStatus.textContent = 'Could not read PDF. Please ensure the PDF is not password-protected.';
+    }
+  }
+</script>

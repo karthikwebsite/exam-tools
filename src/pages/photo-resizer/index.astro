@@ -1,0 +1,54 @@
+---
+import '../../styles/global.css';
+import Layout from '../../layouts/Layout.astro';
+import { EXAM_PRESETS } from '../../data/exams';
+import PhotoResizerTool from '../../components/PhotoResizerTool.astro';
+---
+
+<Layout
+  title="Exam Photo Resizer 20KB to 50KB Online (+ Name & Date Strip)"
+  description="Resize passport photos for SSC, UPSC, RRB, IBPS, NEET, and PAN Card forms to exact pixels and KB limits with automatic Name & Date strip."
+>
+  <section class="bg-gradient-to-b from-blue-900 via-blue-800 to-indigo-900 text-white py-10 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block bg-blue-700/70 border border-blue-500/40 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+        20KB–50KB • NAME & DATE STRIP • 100% PRIVATE
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        Exam Photo Resizer & Name-Date Generator
+      </h1>
+      <p class="text-blue-100 mt-2.5 text-sm sm:text-base max-w-2xl mx-auto">
+        Resize passport photos to exact dimensions and KB limits for Indian government forms — zero server uploads.
+      </p>
+    </div>
+  </section>
+
+  <main class="max-w-4xl mx-auto px-4 -mt-6">
+    <PhotoResizerTool preset={EXAM_PRESETS[0]} />
+
+    <section class="mt-12">
+      <h2 class="text-xl font-bold text-slate-900 mb-4">
+        Select Your Exam Photo Preset (15 Presets)
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+        {EXAM_PRESETS.map((exam) => (
+          <a
+            href={`/photo-resizer/${exam.slug}`}
+            class="group p-4 bg-white border border-slate-200 rounded-xl hover:border-blue-600 hover:shadow-md transition"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900 text-sm group-hover:text-blue-700 transition">
+                {exam.examName}
+              </span>
+              <span class="text-blue-600 text-xs font-bold">→</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-1.5">{exam.dimensionLabel}</div>
+            <div class="mt-2 inline-block text-[11px] font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">
+              {exam.minKb}–{exam.maxKb} KB
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>

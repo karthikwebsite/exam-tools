@@ -1,0 +1,73 @@
+---
+import '../../styles/global.css';
+import Layout from '../../layouts/Layout.astro';
+import { DECLARATION_PRESETS } from '../../data/declarations';
+import DeclarationResizerTool from '../../components/DeclarationResizerTool.astro';
+---
+
+<Layout
+  title="IBPS & SBI Handwritten Declaration & Thumb Impression Resizer (800×400 px)"
+  description="Resize handwritten declaration (800×400 px, 50KB–100KB) and left thumb impression (240×240 px, 20KB–50KB) for IBPS PO, Clerk, RRB, and SBI forms."
+>
+  <section class="bg-gradient-to-b from-rose-900 via-pink-900 to-slate-900 text-white py-10 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block bg-rose-700/70 border border-rose-400/40 text-rose-100 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+        IBPS • SBI • RBI • LIC BANKING EXAM TOOL
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        Handwritten Declaration & Thumb Impression Resizer
+      </h1>
+      <p class="text-rose-100 mt-2.5 text-sm sm:text-base max-w-2xl mx-auto">
+        Format handwritten declarations (800×400 px, 50–100KB) and left thumb impressions (240×240 px, 20–50KB) with white paper cleaner.
+      </p>
+    </div>
+  </section>
+
+  <main class="max-w-4xl mx-auto px-4 -mt-6">
+    <DeclarationResizerTool preset={DECLARATION_PRESETS[0]} />
+
+    <!-- Official IBPS / SBI Declaration Text Copy Box -->
+    <section class="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-5">
+      <h2 class="text-sm font-bold uppercase tracking-wide text-amber-900">
+        Standard IBPS Handwritten Declaration Text (Write in Black Ink on White Paper)
+      </h2>
+      <p class="mt-2 text-sm text-slate-800 bg-white p-3.5 rounded-lg border border-amber-200 font-medium leading-relaxed">
+        “I, _______ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.”
+      </p>
+      <p class="text-xs text-amber-800 mt-2">
+        Note: For <strong>SBI PO / Clerk</strong>, add <em>", Date of Birth _______,"</em> right after your name as specified in the SBI notification.
+      </p>
+    </section>
+
+    <section class="mt-10">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold text-slate-900">
+          Select Banking Exam Preset (8 Presets)
+        </h2>
+        <span class="text-xs text-slate-500 hidden sm:inline">Auto-loads exact pixels & KB</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+        {DECLARATION_PRESETS.map((item) => (
+          <a
+            href={`/declaration-resizer/${item.slug}`}
+            class="group p-4 bg-white border border-slate-200 rounded-xl hover:border-rose-600 hover:shadow-md transition"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900 text-sm group-hover:text-rose-700 transition">
+                {item.examName}
+              </span>
+              <span class="text-rose-600 text-xs font-bold">→</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-1.5">
+              {item.dimensionLabel}
+            </div>
+            <div class="mt-2 inline-block text-[11px] font-semibold bg-rose-50 text-rose-900 px-2 py-0.5 rounded">
+              {item.minKb}–{item.maxKb} KB
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>

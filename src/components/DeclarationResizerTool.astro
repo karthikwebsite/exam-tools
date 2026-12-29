@@ -1,0 +1,205 @@
+---
+import type { DeclarationPreset } from '../data/declarations';
+
+interface Props {
+  preset: DeclarationPreset;
+}
+
+const { preset } = Astro.props;
+---
+
+<div
+  id="dec-widget"
+  class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm"
+>
+  <!-- Quick Mode Switcher -->
+  <div class="flex flex-wrap gap-2 mb-4">
+    <button
+      id="mode-dec-btn"
+      type="button"
+      class="text-xs font-bold px-3.5 py-2 rounded-lg border border-rose-300 bg-rose-50 text-rose-900 hover:bg-rose-100 transition cursor-pointer"
+    >
+      Handwritten Declaration (800×400 px • 75KB)
+    </button>
+    <button
+      id="mode-thumb-btn"
+      type="button"
+      class="text-xs font-bold px-3.5 py-2 rounded-lg border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100 transition cursor-pointer"
+    >
+      Left Thumb Impression (240×240 px • 35KB)
+    </button>
+  </div>
+
+  <!-- Upload Box -->
+  <label class="flex flex-col items-center justify-center border-2 border-dashed border-rose-400 bg-rose-50/40 rounded-lg p-6 cursor-pointer hover:bg-rose-50 transition">
+    <span id="dec-upload-label" class="text-base font-semibold text-rose-900 text-center">
+      Tap to Upload Handwritten Declaration or Thumb Photo (JPG / PNG)
+    </span>
+    <span class="text-xs text-slate-500 mt-1 text-center">
+      100% Private on your phone — zero server uploads
+    </span>
+    <input id="dec-input" type="file" accept="image/*" class="hidden" />
+  </label>
+
+  <!-- Dimension & KB Inputs -->
+  <div class="grid grid-cols-3 gap-3 mt-5">
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Width (px)</label>
+      <input id="dec-width" type="number" value={preset.widthPx} class="w-full mt-1 px-3 py-2 border rounded-md text-sm" />
+    </div>
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Height (px)</label>
+      <input id="dec-height" type="number" value={preset.heightPx} class="w-full mt-1 px-3 py-2 border rounded-md text-sm" />
+    </div>
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Target Size (KB)</label>
+      <input id="dec-kb" type="number" value={preset.targetKb} class="w-full mt-1 px-3 py-2 border rounded-md text-sm" />
+    </div>
+  </div>
+
+  <!-- White Background Cleaner -->
+  <div class="mt-4 pt-4 border-t border-slate-100">
+    <label class="flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
+      <input id="dec-whiten" type="checkbox" checked class="rounded text-rose-600" />
+      Clean Paper Background to Pure White (Removes Mobile Camera Shadows)
+    </label>
+  </div>
+
+  <!-- Preview & Download -->
+  <div id="dec-result-box" class="hidden mt-6 p-4 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center">
+    <div id="dec-stats" class="text-xs font-medium text-slate-700 mb-2 text-center"></div>
+    <img id="dec-preview-img" alt="Resized declaration or thumb preview" class="border bg-white shadow-sm max-h-48" />
+    <a
+      id="dec-download-btn"
+      download={`${preset.slug}-ready.jpg`}
+      class="mt-4 w-full sm:w-auto text-center bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-lg shadow transition cursor-pointer"
+    >
+      Download Ready JPG
+    </a>
+  </div>
+</div>
+
+<script>
+  const decInput = document.getElementById('dec-input') as HTMLInputElement;
+  const decUploadLabel = document.getElementById('dec-upload-label')!;
+  const widthInput = document.getElementById('dec-width') as HTMLInputElement;
+  const heightInput = document.getElementById('dec-height') as HTMLInputElement;
+  const kbInput = document.getElementById('dec-kb') as HTMLInputElement;
+  const whitenCheck = document.getElementById('dec-whiten') as HTMLInputElement;
+  const modeDecBtn = document.getElementById('mode-dec-btn') as HTMLButtonElement;
+  const modeThumbBtn = document.getElementById('mode-thumb-btn') as HTMLButtonElement;
+
+  const resultBox = document.getElementById('dec-result-box')!;
+  const statsEl = document.getElementById('dec-stats')!;
+  const previewImg = document.getElementById('dec-preview-img') as HTMLImageElement;
+  const downloadBtn = document.getElementById('dec-download-btn') as HTMLAnchorElement;
+
+  let loadedImg: HTMLImageElement | null = null;
+  let origKb = 0;
+
+  modeDecBtn.addEventListener('click', () => {
+    widthInput.value = '800';
+    heightInput.value = '400';
+    kbInput.value = '75';
+    renderOutput();
+  });
+
+  modeThumbBtn.addEventListener('click', () => {
+    widthInput.value = '240';
+    heightInput.value = '240';
+    kbInput.value = '35';
+    renderOutput();
+  });
+
+  function renderOutput() {
+    if (!loadedImg) return;
+
+    const width = Math.max(80, Number(widthInput.value) || 800);
+    const height = Math.max(80, Number(heightInput.value) || 400);
+    const targetKb = Math.max(10, Number(kbInput.value) || 75);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d')!;
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, width, height);
+
+    const padX = Math.round(width * 0.03);
+    const padY = Math.round(height * 0.04);
+    const availW = width - padX * 2;
+    const availH = height - padY * 2;
+
+    const scale = Math.min(availW / loadedImg.width, availH / loadedImg.height);
+    const drawW = loadedImg.width * scale;
+    const drawH = loadedImg.height * scale;
+    const offsetX = (width - drawW) / 2;
+    const offsetY = (height - drawH) / 2;
+
+    ctx.drawImage(loadedImg, offsetX, offsetY, drawW, drawH);
+
+    if (whitenCheck.checked) {
+      const imgData = ctx.getImageData(0, 0, width, height);
+      const data = imgData.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const brightness = (data[i] + data[i + 1] + data[i + 2]) / 3;
+        if (brightness > 168) {
+          data[i] = 255;
+          data[i + 1] = 255;
+          data[i + 2] = 255;
+        } else {
+          data[i] = Math.max(0, data[i] * 0.78);
+          data[i + 1] = Math.max(0, data[i + 1] * 0.78);
+          data[i + 2] = Math.max(0, data[i + 2] * 0.78);
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    let minQ = 0.08;
+    let maxQ = 0.98;
+    let bestDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+    for (let i = 0; i < 8; i++) {
+      const midQ = (minQ + maxQ) / 2;
+      const dataUrl = canvas.toDataURL('image/jpeg', midQ);
+      const sizeKb = Math.round((dataUrl.length * 3) / 4 / 1024);
+      if (sizeKb <= targetKb) {
+        bestDataUrl = dataUrl;
+        minQ = midQ;
+      } else {
+        maxQ = midQ;
+      }
+    }
+
+    const finalKb = Math.max(1, Math.round((bestDataUrl.length * 3) / 4 / 1024));
+    previewImg.src = bestDataUrl;
+    downloadBtn.href = bestDataUrl;
+    downloadBtn.textContent = `Download Ready JPG (${finalKb} KB)`;
+    statsEl.innerHTML = `Original: <span class="line-through">${origKb} KB</span> → Ready: <span class="text-green-700 font-bold">${finalKb} KB</span> (${width}×${height} px)`;
+    resultBox.classList.remove('hidden');
+  }
+
+  decInput.addEventListener('change', (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    origKb = Math.max(1, Math.round(file.size / 1024));
+    decUploadLabel.textContent = `Selected: ${file.name} (Tap to change)`;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        loadedImg = img;
+        renderOutput();
+      };
+      img.src = reader.result as string;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  whitenCheck.addEventListener('change', renderOutput);
+  [widthInput, heightInput, kbInput].forEach((el) => {
+    el.addEventListener('input', renderOutput);
+  });
+</script>

@@ -1,0 +1,57 @@
+---
+import '../../styles/global.css';
+import Layout from '../../layouts/Layout.astro';
+import { SPLIT_PDF_PRESETS } from '../../data/splitPdf';
+import SplitPdfTool from '../../components/SplitPdfTool.astro';
+---
+
+<Layout
+  title="PDF Page Remover & Splitter Online Free (Extract Specific Pages)"
+  description="Extract specific pages or remove unwanted pages from multi-page PDF marksheets, bank statements, and certificates locally on your phone."
+>
+  <section class="bg-gradient-to-b from-sky-900 via-blue-900 to-slate-900 text-white py-10 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block bg-sky-700/70 border border-sky-400/40 text-sky-100 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+        EXTRACT PAGES • REMOVE BLANK PAGES • 100% PRIVATE
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        PDF Page Remover & Splitter Tool
+      </h1>
+      <p class="text-sky-100 mt-2.5 text-sm sm:text-base max-w-2xl mx-auto">
+        Keep only the exact pages you need from multi-page marksheets or bank passbook PDFs — zero server uploads.
+      </p>
+    </div>
+  </section>
+
+  <main class="max-w-4xl mx-auto px-4 -mt-6">
+    <SplitPdfTool preset={SPLIT_PDF_PRESETS[0]} />
+
+    <section class="mt-12">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold text-slate-900">
+          Popular PDF Split & Page Removal Tools (8 Presets)
+        </h2>
+        <span class="text-xs text-slate-500 hidden sm:inline">Instant browser splitting</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+        {SPLIT_PDF_PRESETS.map((item) => (
+          <a
+            href={`/split-pdf/${item.slug}`}
+            class="group p-4 bg-white border border-slate-200 rounded-xl hover:border-sky-600 hover:shadow-md transition"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900 text-sm group-hover:text-sky-700 transition">
+                {item.name}
+              </span>
+              <span class="text-sky-600 text-xs font-bold">→</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">
+              {item.description}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>

@@ -1,0 +1,60 @@
+---
+import '../../styles/global.css';
+import Layout from '../../layouts/Layout.astro';
+import { JPG_TO_PDF_PRESETS } from '../../data/jpgToPdf';
+import JpgToPdfTool from '../../components/JpgToPdfTool.astro';
+---
+
+<Layout
+  title="JPG to Multi-Page PDF Merger Under 200KB / 300KB Online Free"
+  description="Combine multiple mobile photos of 10th/12th marksheets, Aadhaar front & back, or certificates into one single PDF under 200KB or 300KB."
+>
+  <section class="bg-gradient-to-b from-amber-800 via-orange-900 to-slate-900 text-white py-10 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block bg-amber-700/70 border border-amber-400/40 text-amber-100 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+        MERGE PHOTOS TO PDF • UNDER 200KB / 300KB
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        JPG to Multi-Page PDF Merger for Exam Forms
+      </h1>
+      <p class="text-amber-100 mt-2.5 text-sm sm:text-base max-w-2xl mx-auto">
+        Combine phone photos of marksheets or front/back Aadhaar into one clean PDF file — 100% private on your phone.
+      </p>
+    </div>
+  </section>
+
+  <main class="max-w-4xl mx-auto px-4 -mt-6">
+    <JpgToPdfTool preset={JPG_TO_PDF_PRESETS[0]} />
+
+    <section class="mt-12">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold text-slate-900">
+          Select Your Document or Portal Preset (10 Presets)
+        </h2>
+        <span class="text-xs text-slate-500 hidden sm:inline">Auto-loads exact KB limit</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+        {JPG_TO_PDF_PRESETS.map((item) => (
+          <a
+            href={`/jpg-to-pdf/${item.slug}`}
+            class="group p-4 bg-white border border-slate-200 rounded-xl hover:border-amber-600 hover:shadow-md transition"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900 text-sm group-hover:text-amber-700 transition">
+                {item.examName}
+              </span>
+              <span class="text-amber-600 text-xs font-bold">→</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-1.5 line-clamp-1">
+              {item.docExamples}
+            </div>
+            <div class="mt-2 inline-block text-[11px] font-semibold bg-amber-50 text-amber-900 px-2 py-0.5 rounded">
+              Under {item.targetKb + 15} KB
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>

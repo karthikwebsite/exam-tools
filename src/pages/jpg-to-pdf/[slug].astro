@@ -1,0 +1,72 @@
+---
+import '../../styles/global.css';
+import Layout from '../../layouts/Layout.astro';
+import { JPG_TO_PDF_PRESETS, type JpgToPdfPreset } from '../../data/jpgToPdf';
+import JpgToPdfTool from '../../components/JpgToPdfTool.astro';
+
+export function getStaticPaths() {
+  return JPG_TO_PDF_PRESETS.map((preset) => ({
+    params: { slug: preset.slug },
+    props: { preset },
+  }));
+}
+
+interface Props {
+  preset: JpgToPdfPreset;
+}
+
+const { preset } = Astro.props;
+---
+
+<Layout title={preset.title} description={preset.description}>
+  <main class="max-w-3xl mx-auto px-4 py-8">
+    <a href="/jpg-to-pdf" class="inline-flex items-center text-sm font-medium text-amber-700 hover:underline">
+      ← Back to All JPG-to-PDF Presets
+    </a>
+
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">{preset.title}</h1>
+    <p class="text-slate-600 text-sm mt-2">{preset.description}</p>
+
+    <div class="flex flex-wrap gap-2 my-4 text-xs font-semibold">
+      <span class="bg-amber-100 text-amber-900 px-3 py-1 rounded-full">
+        Target Size: ~{preset.targetKb}KB
+      </span>
+      <span class="bg-slate-200 text-slate-800 px-3 py-1 rounded-full">
+        Multi-Page PDF (.pdf)
+      </span>
+      <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+        100% Client-Side Privacy
+      </span>
+    </div>
+
+    <JpgToPdfTool preset={preset} />
+
+    <section class="mt-8 bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+      <h2 class="text-lg font-bold text-slate-800">
+        {preset.examName} Guidelines
+      </h2>
+      <p class="text-xs text-slate-500 mt-1">Best for: {preset.docExamples}</p>
+      <ul class="list-disc list-inside text-sm text-slate-600 space-y-2 mt-3">
+        {preset.rules.map((rule) => (
+          <li>{rule}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wide mb-3">
+        Other JPG to PDF Merger Presets
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {JPG_TO_PDF_PRESETS.filter((p) => p.slug !== preset.slug).map((item) => (
+          <a
+            href={`/jpg-to-pdf/${item.slug}`}
+            class="text-sm font-medium text-amber-800 bg-white hover:bg-amber-50 border border-slate-200 px-3.5 py-2.5 rounded-lg transition"
+          >
+            {item.examName}
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>

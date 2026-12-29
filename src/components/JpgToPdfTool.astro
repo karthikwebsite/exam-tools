@@ -1,0 +1,247 @@
+---
+import type { JpgToPdfPreset } from '../data/jpgToPdf';
+
+interface Props {
+  preset: JpgToPdfPreset;
+}
+
+const { preset } = Astro.props;
+---
+
+<div
+  id="j2p-widget"
+  data-slug={preset.slug}
+  class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm"
+>
+  <label class="flex flex-col items-center justify-center border-2 border-dashed border-amber-500 bg-amber-50/40 rounded-lg p-6 cursor-pointer hover:bg-amber-50 transition">
+    <span id="j2p-upload-label" class="text-base font-semibold text-amber-900 text-center">
+      Tap to Select Photos (JPG / PNG — Select 1 or Multiple)
+    </span>
+    <span class="text-xs text-slate-500 mt-1 text-center">
+      Best for: {preset.docExamples} • 100% Private on your phone
+    </span>
+    <input id="j2p-input" type="file" accept="image/*" multiple class="hidden" />
+  </label>
+
+  <!-- Selected Pages Preview & Reorder List -->
+  <div id="j2p-list-wrap" class="hidden mt-4">
+    <div class="flex items-center justify-between mb-2">
+      <span id="j2p-count" class="text-xs font-bold text-slate-700">0 Photos Selected</span>
+      <button id="j2p-clear-btn" type="button" class="text-xs text-red-600 hover:underline cursor-pointer">
+        Clear All
+      </button>
+    </div>
+    <ul id="j2p-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></ul>
+  </div>
+
+  <!-- Target KB & Page Orientation -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Target Max PDF Size (KB)</label>
+      <input id="j2p-target-kb" type="number" value={preset.targetKb} class="w-full mt-1 px-3 py-2 border rounded-md text-sm" />
+    </div>
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Page Resolution</label>
+      <select id="j2p-scale" class="w-full mt-1 px-3 py-2 border rounded-md text-sm bg-white">
+        <option value="1200" selected>Standard Clear (1200px — Best for Forms)</option>
+        <option value="1600">High Detail (1600px — Small Marksheet Text)</option>
+        <option value="900">Ultra-Compact (900px — For Tight 100KB Limits)</option>
+      </select>
+    </div>
+  </div>
+
+  <button
+    id="j2p-build-btn"
+    type="button"
+    class="mt-4 w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-2.5 px-4 rounded-lg shadow-xs transition cursor-pointer"
+  >
+    Merge & Compress to PDF
+  </button>
+
+  <div id="j2p-status" class="hidden mt-4 text-center text-xs font-medium text-slate-600"></div>
+
+  <div id="j2p-result-box" class="hidden mt-5 p-4 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center">
+    <div id="j2p-stats" class="text-xs font-medium text-slate-700 mb-3 text-center"></div>
+    <a
+      id="j2p-download-btn"
+      download={`${preset.slug}-merged.pdf`}
+      class="w-full sm:w-auto text-center bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-lg shadow transition cursor-pointer"
+    >
+      Download Merged PDF
+    </a>
+  </div>
+</div>
+
+<script>
+  import { PDFDocument } from 'pdf-lib';
+
+  interface PhotoItem {
+    name: string;
+    img: HTMLImageElement;
+  }
+
+  const j2pInput = document.getElementById('j2p-input') as HTMLInputElement;
+  const j2pListWrap = document.getElementById('j2p-list-wrap')!;
+  const j2pCount = document.getElementById('j2p-count')!;
+  const j2pList = document.getElementById('j2p-list')!;
+  const j2pClearBtn = document.getElementById('j2p-clear-btn') as HTMLButtonElement;
+  const targetKbInput = document.getElementById('j2p-target-kb') as HTMLInputElement;
+  const scaleSelect = document.getElementById('j2p-scale') as HTMLSelectElement;
+  const buildBtn = document.getElementById('j2p-build-btn') as HTMLButtonElement;
+  const statusEl = document.getElementById('j2p-status')!;
+  const resultBox = document.getElementById('j2p-result-box')!;
+  const statsEl = document.getElementById('j2p-stats')!;
+  const downloadBtn = document.getElementById('j2p-download-btn') as HTMLAnchorElement;
+
+  let photos: PhotoItem[] = [];
+
+  function renderPhotoList() {
+    if (photos.length === 0) {
+      j2pListWrap.classList.add('hidden');
+      return;
+    }
+    j2pListWrap.classList.remove('hidden');
+    j2pCount.textContent = `${photos.length} Page${photos.length > 1 ? 's' : ''} Ready (Tap ↑/↓ to reorder)`;
+    j2pList.innerHTML = '';
+
+    photos.forEach((item, idx) => {
+      const li = document.createElement('li');
+      li.className = 'flex items-center justify-between bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg text-xs';
+      li.innerHTML = `
+        <span class="font-medium text-slate-800 truncate pr-2">Page ${idx + 1}: ${item.name}</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" data-up="${idx}" class="px-2 py-0.5 bg-white border rounded hover:bg-slate-100 cursor-pointer">↑</button>
+          <button type="button" data-down="${idx}" class="px-2 py-0.5 bg-white border rounded hover:bg-slate-100 cursor-pointer">↓</button>
+          <button type="button" data-del="${idx}" class="px-2 py-0.5 bg-red-50 text-red-600 border border-red-200 rounded hover:bg-red-100 cursor-pointer">✕</button>
+        </div>
+      `;
+      j2pList.appendChild(li);
+    });
+
+    j2pList.querySelectorAll('[data-up]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number((btn as HTMLElement).dataset.up);
+        if (i > 0) {
+          [photos[i - 1], photos[i]] = [photos[i], photos[i - 1]];
+          renderPhotoList();
+        }
+      });
+    });
+
+    j2pList.querySelectorAll('[data-down]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number((btn as HTMLElement).dataset.down);
+        if (i < photos.length - 1) {
+          [photos[i + 1], photos[i]] = [photos[i], photos[i + 1]];
+          renderPhotoList();
+        }
+      });
+    });
+
+    j2pList.querySelectorAll('[data-del]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number((btn as HTMLElement).dataset.del);
+        photos.splice(i, 1);
+        renderPhotoList();
+      });
+    });
+  }
+
+  j2pInput.addEventListener('change', async (e) => {
+    const files = Array.from((e.target as HTMLInputElement).files || []);
+    if (!files.length) return;
+
+    for (const file of files) {
+      const dataUrl = await new Promise<string>((res) => {
+        const reader = new FileReader();
+        reader.onload = () => res(reader.result as string);
+        reader.readAsDataURL(file);
+      });
+
+      const img = await new Promise<HTMLImageElement>((res) => {
+        const image = new Image();
+        image.onload = () => res(image);
+        image.src = dataUrl;
+      });
+
+      photos.push({ name: file.name, img });
+    }
+
+    j2pInput.value = '';
+    renderPhotoList();
+    mergeToPdf();
+  });
+
+  j2pClearBtn.addEventListener('click', () => {
+    photos = [];
+    renderPhotoList();
+    resultBox.classList.add('hidden');
+  });
+
+  buildBtn.addEventListener('click', mergeToPdf);
+
+  async function buildMergedBytes(canvases: HTMLCanvasElement[], quality: number): Promise<Uint8Array> {
+    const pdfDoc = await PDFDocument.create();
+    for (const canvas of canvases) {
+      const jpgUrl = canvas.toDataURL('image/jpeg', quality);
+      const jpgBytes = await fetch(jpgUrl).then((r) => r.arrayBuffer());
+      const jpgImg = await pdfDoc.embedJpg(jpgBytes);
+      const page = pdfDoc.addPage([canvas.width, canvas.height]);
+      page.drawImage(jpgImg, { x: 0, y: 0, width: canvas.width, height: canvas.height });
+    }
+    return await pdfDoc.save();
+  }
+
+  async function mergeToPdf() {
+    if (!photos.length) {
+      statusEl.textContent = 'Please select at least 1 JPG or PNG photo first.';
+      statusEl.classList.remove('hidden');
+      return;
+    }
+
+    const targetKb = Math.max(30, Number(targetKbInput.value) || 185);
+    const maxDim = Number(scaleSelect.value) || 1200;
+
+    resultBox.classList.add('hidden');
+    statusEl.textContent = 'Merging & compressing photos into PDF locally...';
+    statusEl.classList.remove('hidden');
+
+    const canvases: HTMLCanvasElement[] = photos.map(({ img }) => {
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      const w = Math.round(img.width * scale);
+      const h = Math.round(img.height * scale);
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d')!;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      return canvas;
+    });
+
+    let minQ = 0.12;
+    let maxQ = 0.92;
+    let bestBytes = await buildMergedBytes(canvases, 0.55);
+
+    for (let i = 0; i < 6; i++) {
+      const midQ = (minQ + maxQ) / 2;
+      const testBytes = await buildMergedBytes(canvases, midQ);
+      const testKb = Math.round(testBytes.byteLength / 1024);
+      if (testKb <= targetKb) {
+        bestBytes = testBytes;
+        minQ = midQ;
+      } else {
+        maxQ = midQ;
+      }
+    }
+
+    const finalKb = Math.max(1, Math.round(bestBytes.byteLength / 1024));
+    const blob = new Blob([bestBytes], { type: 'application/pdf' });
+    downloadBtn.href = URL.createObjectURL(blob);
+    downloadBtn.textContent = `Download Merged PDF (${finalKb} KB)`;
+    statsEl.innerHTML = `Merged <span class="font-bold">${photos.length} photo${photos.length > 1 ? 's' : ''}</span> → Ready PDF: <span class="text-green-700 font-bold">${finalKb} KB</span>`;
+    statusEl.classList.add('hidden');
+    resultBox.classList.remove('hidden');
+  }
+</script>

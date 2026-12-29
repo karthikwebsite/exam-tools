@@ -1,0 +1,57 @@
+---
+import '../../styles/global.css';
+import Layout from '../../layouts/Layout.astro';
+import { FORMAT_PRESETS } from '../../data/imageFormats';
+import ImageFormatConverterTool from '../../components/ImageFormatConverterTool.astro';
+---
+
+<Layout
+  title="Online Image Format Converter (PNG to JPG, WEBP to JPG, JPG to PNG)"
+  description="Convert PNG, WEBP, JPEG, and mobile screenshots into standard JPG, PNG, or WEBP format instantly on your phone with zero server uploads."
+>
+  <section class="bg-gradient-to-b from-cyan-900 via-sky-900 to-slate-900 text-white py-10 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block bg-cyan-700/70 border border-cyan-400/40 text-cyan-100 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+        PNG ↔ JPG ↔ WEBP • INSTANT BROWSER CONVERTER
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        Image Format Converter (PNG, WEBP, JPG)
+      </h1>
+      <p class="text-cyan-100 mt-2.5 text-sm sm:text-base max-w-2xl mx-auto">
+        Turn mobile PNG screenshots and WEBP files into portal-ready JPG images in one click — 100% private on your device.
+      </p>
+    </div>
+  </section>
+
+  <main class="max-w-4xl mx-auto px-4 -mt-6">
+    <ImageFormatConverterTool preset={FORMAT_PRESETS[0]} />
+
+    <section class="mt-12">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold text-slate-900">
+          Popular Image Format Conversions (8 Tools)
+        </h2>
+        <span class="text-xs text-slate-500 hidden sm:inline">One-click format presets</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+        {FORMAT_PRESETS.map((item) => (
+          <a
+            href={`/image-converter/${item.slug}`}
+            class="group p-4 bg-white border border-slate-200 rounded-xl hover:border-cyan-600 hover:shadow-md transition"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900 text-sm group-hover:text-cyan-700 transition">
+                {item.name}
+              </span>
+              <span class="text-cyan-600 text-xs font-bold">→</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-1.5">
+              {item.fromFormat} → {item.toExt.toUpperCase()}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>

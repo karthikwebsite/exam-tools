@@ -1,0 +1,71 @@
+---
+import '../../styles/global.css';
+import Layout from '../../layouts/Layout.astro';
+import { FORMAT_PRESETS, type FormatPreset } from '../../data/imageFormats';
+import ImageFormatConverterTool from '../../components/ImageFormatConverterTool.astro';
+
+export function getStaticPaths() {
+  return FORMAT_PRESETS.map((preset) => ({
+    params: { slug: preset.slug },
+    props: { preset },
+  }));
+}
+
+interface Props {
+  preset: FormatPreset;
+}
+
+const { preset } = Astro.props;
+---
+
+<Layout title={preset.title} description={preset.description}>
+  <main class="max-w-3xl mx-auto px-4 py-8">
+    <a href="/image-converter" class="inline-flex items-center text-sm font-medium text-cyan-700 hover:underline">
+      ← Back to All Image Format Converters
+    </a>
+
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">{preset.title}</h1>
+    <p class="text-slate-600 text-sm mt-2">{preset.description}</p>
+
+    <div class="flex flex-wrap gap-2 my-4 text-xs font-semibold">
+      <span class="bg-cyan-100 text-cyan-900 px-3 py-1 rounded-full">
+        Input: {preset.fromFormat}
+      </span>
+      <span class="bg-slate-200 text-slate-800 px-3 py-1 rounded-full">
+        Output: {preset.toExt.toUpperCase()}
+      </span>
+      <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+        100% Client-Side Privacy
+      </span>
+    </div>
+
+    <ImageFormatConverterTool preset={preset} />
+
+    <section class="mt-8 bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+      <h2 class="text-lg font-bold text-slate-800">
+        Why Convert {preset.fromFormat} to {preset.toExt.toUpperCase()}?
+      </h2>
+      <ul class="list-disc list-inside text-sm text-slate-600 space-y-2 mt-3">
+        {preset.rules.map((rule) => (
+          <li>{rule}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wide mb-3">
+        Other Image Format Converters
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {FORMAT_PRESETS.filter((f) => f.slug !== preset.slug).map((item) => (
+          <a
+            href={`/image-converter/${item.slug}`}
+            class="text-sm font-medium text-cyan-800 bg-white hover:bg-cyan-50 border border-slate-200 px-3.5 py-2.5 rounded-lg transition"
+          >
+            {item.name}
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>

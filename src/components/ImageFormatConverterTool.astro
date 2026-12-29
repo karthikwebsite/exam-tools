@@ -1,0 +1,136 @@
+---
+import type { FormatPreset } from '../data/imageFormats';
+
+interface Props {
+  preset: FormatPreset;
+}
+
+const { preset } = Astro.props;
+---
+
+<div
+  id="fmt-widget"
+  data-default-mime={preset.toMime}
+  class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm"
+>
+  <label class="flex flex-col items-center justify-center border-2 border-dashed border-cyan-500 bg-cyan-50/40 rounded-lg p-6 cursor-pointer hover:bg-cyan-50 transition">
+    <span id="fmt-upload-label" class="text-base font-semibold text-cyan-900 text-center">
+      Tap to Upload Image ({preset.fromFormat}, PNG, JPG, WEBP, BMP)
+    </span>
+    <span class="text-xs text-slate-500 mt-1 text-center">
+      Instant conversion • Zero server uploads • 100% private on your phone
+    </span>
+    <input id="fmt-input" type="file" accept="image/*" class="hidden" />
+  </label>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Convert Output Format To</label>
+      <select id="fmt-target-select" class="w-full mt-1 px-3 py-2 border rounded-md text-sm bg-white font-semibold">
+        <option value="image/jpeg" selected={preset.toMime === 'image/jpeg'}>JPG / JPEG (Best for Govt & Exam Forms)</option>
+        <option value="image/png" selected={preset.toMime === 'image/png'}>PNG (Lossless / Transparent)</option>
+        <option value="image/webp" selected={preset.toMime === 'image/webp'}>WEBP (Modern Lightweight Web)</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Image Quality (<span id="fmt-q-val">90</span>%)</label>
+      <input
+        id="fmt-quality"
+        type="range"
+        min="30"
+        max="100"
+        value="90"
+        class="w-full mt-2.5 accent-cyan-700 cursor-pointer"
+      />
+    </div>
+  </div>
+
+  <div id="fmt-result-box" class="hidden mt-6 p-4 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center">
+    <div id="fmt-stats" class="text-xs font-medium text-slate-700 mb-3 text-center"></div>
+    <img id="fmt-preview-img" alt="Converted image preview" class="border bg-white shadow-sm max-h-56 rounded" />
+    <a
+      id="fmt-download-btn"
+      download={`converted-image.${preset.toExt}`}
+      class="mt-4 w-full sm:w-auto text-center bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-lg shadow transition cursor-pointer"
+    >
+      Download Converted File
+    </a>
+  </div>
+</div>
+
+<script>
+  const fmtInput = document.getElementById('fmt-input') as HTMLInputElement;
+  const fmtUploadLabel = document.getElementById('fmt-upload-label')!;
+  const targetSelect = document.getElementById('fmt-target-select') as HTMLSelectElement;
+  const qualitySlider = document.getElementById('fmt-quality') as HTMLInputElement;
+  const qualityVal = document.getElementById('fmt-q-val')!;
+  const resultBox = document.getElementById('fmt-result-box')!;
+  const statsEl = document.getElementById('fmt-stats')!;
+  const previewImg = document.getElementById('fmt-preview-img') as HTMLImageElement;
+  const downloadBtn = document.getElementById('fmt-download-btn') as HTMLAnchorElement;
+
+  let loadedImg: HTMLImageElement | null = null;
+  let baseFileName = 'converted-image';
+  let origKb = 0;
+
+  function convertImage() {
+    if (!loadedImg) return;
+
+    const mime = targetSelect.value as 'image/jpeg' | 'image/png' | 'image/webp';
+    const quality = (Number(qualitySlider.value) || 90) / 100;
+    qualityVal.textContent = String(Math.round(quality * 100));
+
+    const extMap = {
+      'image/jpeg': 'jpg',
+      'image/png': 'png',
+      'image/webp': 'webp',
+    };
+    const ext = extMap[mime] || 'jpg';
+
+    const canvas = document.createElement('canvas');
+    canvas.width = loadedImg.width;
+    canvas.height = loadedImg.height;
+    const ctx = canvas.getContext('2d')!;
+
+    // Fill white background for JPG so transparent PNGs don't turn black
+    if (mime === 'image/jpeg') {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    ctx.drawImage(loadedImg, 0, 0);
+
+    const dataUrl = canvas.toDataURL(mime, quality);
+    const outKb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
+
+    previewImg.src = dataUrl;
+    downloadBtn.href = dataUrl;
+    downloadBtn.download = `${baseFileName}.${ext}`;
+    downloadBtn.textContent = `Download ${ext.toUpperCase()} (${outKb} KB)`;
+    statsEl.innerHTML = `Original: <span class="font-semibold">${origKb} KB</span> → Converted <span class="uppercase font-bold text-cyan-800">${ext}</span>: <span class="text-green-700 font-bold">${outKb} KB</span> (${loadedImg.width}×${loadedImg.height} px)`;
+    resultBox.classList.remove('hidden');
+  }
+
+  fmtInput.addEventListener('change', (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    origKb = Math.max(1, Math.round(file.size / 1024));
+    baseFileName = file.name.replace(/\.[^/.]+$/, '');
+    fmtUploadLabel.textContent = `Selected: ${file.name} (Tap to change)`;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        loadedImg = img;
+        convertImage();
+      };
+      img.src = reader.result as string;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  targetSelect.addEventListener('change', convertImage);
+  qualitySlider.addEventListener('input', convertImage);
+</script>

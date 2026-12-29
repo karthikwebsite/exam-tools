@@ -1,0 +1,57 @@
+---
+import '../../styles/global.css';
+import Layout from '../../layouts/Layout.astro';
+import { UNLOCK_PDF_PRESETS } from '../../data/unlockPdf';
+import UnlockPdfTool from '../../components/UnlockPdfTool.astro';
+---
+
+<Layout
+  title="Unlock Password-Protected PDF Online Free (E-Aadhaar & Bank Passbook)"
+  description="Permanently remove passwords from E-Aadhaar, e-PAN, and bank statement PDFs locally on your phone with zero server uploads."
+>
+  <section class="bg-gradient-to-b from-teal-900 via-cyan-900 to-slate-900 text-white py-10 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block bg-teal-700/70 border border-teal-400/40 text-teal-100 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+        E-AADHAAR • E-PAN • BANK STATEMENT UNLOCKER
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        Unlock Password-Protected PDF Permanently
+      </h1>
+      <p class="text-teal-100 mt-2.5 text-sm sm:text-base max-w-2xl mx-auto">
+        Remove password locks from E-Aadhaar and bank passbook PDFs for EPFO, PAN, and exam portal uploads — 100% private in your browser.
+      </p>
+    </div>
+  </section>
+
+  <main class="max-w-4xl mx-auto px-4 -mt-6">
+    <UnlockPdfTool preset={UNLOCK_PDF_PRESETS[0]} />
+
+    <section class="mt-12">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold text-slate-900">
+          Popular Document PDF Unlockers (8 Tools)
+        </h2>
+        <span class="text-xs text-slate-500 hidden sm:inline">Includes password format tips</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+        {UNLOCK_PDF_PRESETS.map((item) => (
+          <a
+            href={`/unlock-pdf/${item.slug}`}
+            class="group p-4 bg-white border border-slate-200 rounded-xl hover:border-teal-600 hover:shadow-md transition"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900 text-sm group-hover:text-teal-700 transition">
+                {item.name}
+              </span>
+              <span class="text-teal-600 text-xs font-bold">→</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">
+              {item.passwordHint}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</Layout>

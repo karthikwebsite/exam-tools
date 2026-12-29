@@ -1,0 +1,178 @@
+---
+import type { AgePreset } from '../data/agePresets';
+
+interface Props {
+  preset: AgePreset;
+}
+
+const { preset } = Astro.props;
+---
+
+<div
+  id="age-widget"
+  data-min-age={preset.minAge}
+  data-max-age={preset.maxAgeGen}
+  class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm"
+>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div>
+      <label class="block text-xs font-bold text-slate-700">Your Date of Birth (As per 10th Marks Card)</label>
+      <input
+        id="age-dob"
+        type="date"
+        value="2001-05-15"
+        class="w-full mt-1.5 px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white"
+      />
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-slate-700">Age As On (Exam Cutoff Date)</label>
+      <input
+        id="age-cutoff"
+        type="date"
+        value={preset.defaultCutoff}
+        class="w-full mt-1.5 px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white"
+      />
+    </div>
+
+    <div>
+      <label class="block text-xs font-bold text-slate-700">Category Relaxation</label>
+      <select
+        id="age-category"
+        class="w-full mt-1.5 px-3 py-2.5 border border-slate-300 rounded-lg text-sm bg-white"
+      >
+        <option value="0" selected>General / EWS (+0 Years)</option>
+        <option value="3">OBC / 2A / 2B / 3A / 3B (+3 Years)</option>
+        <option value="5">SC / ST / Cat-1 (+5 Years)</option>
+        <option value="10">PwBD General (+10 Years)</option>
+        <option value="13">PwBD OBC (+13 Years)</option>
+        <option value="15">PwBD SC/ST (+15 Years)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Optional Custom Exam Age Limits -->
+  <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-100">
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Notification Min Age (Years)</label>
+      <input id="age-min-input" type="number" value={preset.minAge} class="w-full mt-1 px-3 py-2 border rounded-md text-sm" />
+    </div>
+    <div>
+      <label class="block text-xs font-medium text-slate-600">General Max Age (Years)</label>
+      <input id="age-max-input" type="number" value={preset.maxAgeGen} class="w-full mt-1 px-3 py-2 border rounded-md text-sm" />
+    </div>
+  </div>
+
+  <button
+    id="age-calc-btn"
+    type="button"
+    class="mt-4 w-full bg-purple-700 hover:bg-purple-800 text-white font-semibold py-2.5 px-4 rounded-lg shadow-xs transition cursor-pointer"
+  >
+    Calculate Exact Age & Eligibility
+  </button>
+
+  <!-- Result Panel -->
+  <div id="age-result-box" class="mt-6 p-5 bg-slate-50 rounded-xl border border-slate-200">
+    <div class="text-xs font-bold uppercase tracking-wider text-slate-500 text-center">
+      Your Exact Age on Cutoff Date
+    </div>
+    <div id="age-exact-display" class="text-2xl sm:text-3xl font-extrabold text-purple-800 text-center mt-1">
+      -- Years, -- Months, -- Days
+    </div>
+
+    <div id="age-status-badge" class="mt-3 text-center"></div>
+
+    <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-200 text-center text-xs">
+      <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+        <div class="text-slate-500">Total Months</div>
+        <div id="age-total-months" class="font-bold text-slate-900 text-sm mt-0.5">--</div>
+      </div>
+      <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+        <div class="text-slate-500">Total Weeks</div>
+        <div id="age-total-weeks" class="font-bold text-slate-900 text-sm mt-0.5">--</div>
+      </div>
+      <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+        <div class="text-slate-500">Total Days</div>
+        <div id="age-total-days" class="font-bold text-slate-900 text-sm mt-0.5">--</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const dobInput = document.getElementById('age-dob') as HTMLInputElement;
+  const cutoffInput = document.getElementById('age-cutoff') as HTMLInputElement;
+  const categorySelect = document.getElementById('age-category') as HTMLSelectElement;
+  const minInput = document.getElementById('age-min-input') as HTMLInputElement;
+  const maxInput = document.getElementById('age-max-input') as HTMLInputElement;
+  const calcBtn = document.getElementById('age-calc-btn') as HTMLButtonElement;
+
+  const exactDisplay = document.getElementById('age-exact-display')!;
+  const statusBadge = document.getElementById('age-status-badge')!;
+  const totalMonthsEl = document.getElementById('age-total-months')!;
+  const totalWeeksEl = document.getElementById('age-total-weeks')!;
+  const totalDaysEl = document.getElementById('age-total-days')!;
+
+  function calculateExactAge() {
+    if (!dobInput.value || !cutoffInput.value) return;
+
+    const dob = new Date(dobInput.value + 'T00:00:00');
+    const cutoff = new Date(cutoffInput.value + 'T00:00:00');
+
+    if (cutoff < dob) {
+      exactDisplay.textContent = 'Cutoff date must be after Date of Birth';
+      statusBadge.innerHTML = '';
+      return;
+    }
+
+    let years = cutoff.getFullYear() - dob.getFullYear();
+    let months = cutoff.getMonth() - dob.getMonth();
+    let days = cutoff.getDate() - dob.getDate();
+
+    if (days < 0) {
+      months -= 1;
+      const prevMonthDays = new Date(cutoff.getFullYear(), cutoff.getMonth(), 0).getDate();
+      days += prevMonthDays;
+    }
+
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
+
+    const diffMs = cutoff.getTime() - dob.getTime();
+    const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    const totalWeeks = Math.floor(totalDays / 7);
+    const totalMonths = years * 12 + months;
+
+    exactDisplay.textContent = `${years} Years, ${months} Months, ${days} Days`;
+    totalMonthsEl.textContent = totalMonths.toLocaleString();
+    totalWeeksEl.textContent = totalWeeks.toLocaleString();
+    totalDaysEl.textContent = totalDays.toLocaleString();
+
+    const minAge = Number(minInput.value) || 18;
+    const baseMax = Number(maxInput.value) || 30;
+    const relaxation = Number(categorySelect.value) || 0;
+    const effectiveMax = baseMax + relaxation;
+
+    const isUnderAge = years < minAge;
+    const isOverAge = years > effectiveMax || (years === effectiveMax && (months > 0 || days > 0));
+
+    if (isUnderAge) {
+      statusBadge.innerHTML = `<span class="inline-block bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold px-3 py-1.5 rounded-full">Under Minimum Age (${minAge} Years required)</span>`;
+    } else if (isOverAge) {
+      statusBadge.innerHTML = `<span class="inline-block bg-red-100 text-red-800 border border-red-300 text-xs font-bold px-3 py-1.5 rounded-full">Exceeds Upper Limit of ${effectiveMax} Years (${baseMax} + ${relaxation} yrs relaxation)</span>`;
+    } else {
+      statusBadge.innerHTML = `<span class="inline-block bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold px-3 py-1.5 rounded-full">✓ Eligible (${minAge} to ${effectiveMax} Years limit with +${relaxation} yrs relaxation)</span>`;
+    }
+  }
+
+  calcBtn.addEventListener('click', calculateExactAge);
+  [dobInput, cutoffInput, categorySelect, minInput, maxInput].forEach((el) => {
+    el.addEventListener('change', calculateExactAge);
+    el.addEventListener('input', calculateExactAge);
+  });
+
+  // Calculate immediately on page load
+  calculateExactAge();
+</script>

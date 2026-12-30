@@ -5,33 +5,56 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout
   title="About Us — SarkariFormTools.com"
-  description="Learn about SarkariFormTools.com, a free, privacy-first online utility suite built to help Indian exam aspirants format photos, signatures, and documents."
+  description="Learn how SarkariFormTools helps Indian students and citizens prepare photos, signatures, and PDF documents 100% privately in their browser."
 >
-  <main class="max-w-3xl mx-auto px-4 py-10">
-    <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-xs space-y-5 text-slate-700 text-sm leading-relaxed">
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">About SarkariFormTools.com</h1>
-
-      <p>
-        <strong>SarkariFormTools.com</strong> is an independent, free online utility platform built specifically for students and job aspirants across India filling out government recruitment, entrance exam, and citizen service forms.
-      </p>
-
-      <h2 class="text-lg font-bold text-slate-900 pt-2">Why We Built This Platform</h2>
-      <p>
-        Every year, millions of applicants for SSC, UPSC, RRB Railway, IBPS, SBI, NEET, JEE, State PSCs, and PAN/Passport portals face frustrating upload rejections due to strict file size (10KB–50KB), pixel dimension, or Name & Date strip rules. Many existing online tools either add watermarks, force sign-ups, or upload sensitive candidate photos to unknown servers.
-      </p>
-
-      <h2 class="text-lg font-bold text-slate-900 pt-2">What Makes Our Tools Different</h2>
-      <ul class="list-disc list-inside space-y-1.5">
-        <li><strong>100% Browser-Based Privacy:</strong> Every tool runs directly on your phone or computer—your photos and signatures never leave your device.</li>
-        <li><strong>Exam-Specific Presets:</strong> One-click dimension and KB presets tailored to official Indian recruitment notifications.</li>
-        <li><strong>Fast & Mobile-First:</strong> Lightweight pages engineered to load instantaneously even on 4G mobile connections.</li>
-        <li><strong>Always Free:</strong> Supported by non-intrusive display ads with zero paywalls or hidden fees.</li>
-      </ul>
-
-      <h2 class="text-lg font-bold text-slate-900 pt-2">Disclaimer</h2>
-      <p>
-        SarkariFormTools.com is an independent utility website and is <strong>not affiliated with, endorsed by, or connected to</strong> SSC, UPSC, NTA, IBPS, NSDL, or any government body. Always verify the latest official exam notification before submitting your application form.
+  <section class="bg-gradient-to-b from-slate-900 via-blue-950 to-blue-900 text-white py-10 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block bg-blue-700/70 border border-blue-500/40 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+        MISSION • PRIVACY ARCHITECTURE • 10 FREE TOOLS
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        About SarkariFormTools.com
+      </h1>
+      <p class="text-blue-100 mt-2.5 text-sm sm:text-base max-w-2xl mx-auto">
+        Built in India to eliminate cyber-cafe dependency and portal upload rejections for students and citizens filling out online forms.
       </p>
     </div>
+  </section>
+
+  <main class="max-w-4xl mx-auto px-4 mt-8 space-y-6">
+    <section class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-xs space-y-4 text-sm text-slate-600 leading-relaxed">
+      <h2 class="text-xl font-extrabold text-slate-900">Why We Built This Platform</h2>
+      <p>
+        Every year, millions of Indian aspirants apply for recruitment exams, entrance tests, scholarships, and citizen services—including <strong>SSC, UPSC, IBPS, SBI, RRB Railway, NTA NEET/JEE, CUET, GATE, KPSC, KEA KCET, NSDL PAN Card, Passport Seva, and EPFO</strong>. Each portal enforces strict pixel dimensions, file sizes (10KB to 300KB), white-background signature rules, and unlocked PDF limits.
+      </p>
+      <p>
+        Most online converters force users to upload personal photographs, signatures, and Aadhaar PDFs to remote servers—creating privacy risks and failing on slow mobile connections. <strong>SarkariFormTools.com</strong> solves this with 10 specialized utilities that process every file 100% locally inside your browser.
+      </p>
+    </section>
+
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+        <div class="text-xs font-bold uppercase text-blue-700">Zero Server Uploads</div>
+        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+          All resizing, white-paper cleaning, and PDF compression run via client-side HTML5 Canvas and JavaScript. Your files never leave your device.
+        </p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+        <div class="text-xs font-bold uppercase text-blue-700">150+ Exam Presets</div>
+        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+          Pre-configured width, height, and KB targets tailored directly to official Indian recruitment and portal notifications.
+        </p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+        <div class="text-xs font-bold uppercase text-blue-700">100% Free & Accessible</div>
+        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+          No account registration, no daily caps, and no watermarks—designed to work smoothly on any Android or iOS mobile browser.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-slate-50 border border-slate-200 rounded-xl p-5 text-xs text-slate-600 leading-relaxed">
+      <strong class="text-slate-900">Official Disclaimer:</strong> SarkariFormTools.com is an independent educational and document-formatting utility website. We are not affiliated with, endorsed by, or connected to SSC, UPSC, IBPS, SBI, NTA, KPSC, KEA, UIDAI, NSDL, or any central or state government department. Always verify final specifications against your official recruitment notification.
+    </section>
   </main>
 </Layout>

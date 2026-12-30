@@ -161,38 +161,76 @@ const schemaData = {
 </div>
     </div>
 
-    <!-- Trust & AdSense-Ready Footer -->
+    <!-- Trust & AdSense-Ready 4-Column Footer -->
     <footer class="bg-slate-900 text-slate-300 mt-16 border-t border-slate-800">
-      <div class="max-w-5xl mx-auto px-4 py-10 grid grid-cols-1 sm:grid-cols-3 gap-8 text-sm">
+      <div class="max-w-5xl mx-auto px-4 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+        <!-- Column 1: Brand & Privacy -->
         <div>
-          <div class="font-bold text-white text-base">SarkariFormTools.com</div>
-          <p class="text-slate-400 text-xs mt-2 leading-relaxed">
-            Fast, privacy-first document preparation tools for Indian government exam aspirants. All photos and files are processed locally on your device and are never uploaded to any server.
+          <div class="font-extrabold text-white text-base tracking-tight">
+            SarkariFormTools<span class="text-blue-400">.com</span>
+          </div>
+          <p class="text-slate-400 text-xs mt-2.5 leading-relaxed">
+            A 10-in-1, privacy-first utility suite for Indian recruitment, entrance, and citizen portal forms. All photos, signatures, and PDFs are processed 100% locally in your browser with zero server uploads.
           </p>
+          <div class="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2.5 py-1 rounded-full">
+            <span>● 100% Client-Side Privacy</span>
+          </div>
         </div>
 
+        <!-- Column 2: Photo & Signature Tools -->
         <div>
-          <div class="font-semibold text-white mb-2">Popular Exam Presets</div>
-          <ul class="space-y-1.5 text-xs text-slate-400">
-            <li><a href="/photo-resizer/ssc-photo-resizer" class="hover:text-white">SSC Photo Resizer (20–50KB)</a></li>
-            <li><a href="/photo-resizer/upsc-photo-resizer" class="hover:text-white">UPSC Photo Resizer</a></li>
-            <li><a href="/photo-resizer/ibps-po-clerk-photo-resizer" class="hover:text-white">IBPS / SBI Photo Resizer</a></li>
-            <li><a href="/photo-resizer/pan-card-nsdl-photo-resizer" class="hover:text-white">NSDL PAN Card Photo Tool</a></li>
+          <div class="font-bold text-white text-xs uppercase tracking-wider mb-3">
+            Photo & Image Tools
+          </div>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="/photo-resizer" class="hover:text-white transition">Exam Photo Resizer (20–50KB)</a></li>
+            <li><a href="/signature-resizer" class="hover:text-white transition">Signature Cleaner (10–20KB)</a></li>
+            <li><a href="/declaration-resizer" class="hover:text-white transition">IBPS / SBI Declaration & Thumb</a></li>
+            <li><a href="/image-converter" class="hover:text-white transition">PNG / WEBP to JPG Converter</a></li>
           </ul>
         </div>
 
-       <div>
-          <div class="font-semibold text-white mb-2">Legal & Trust</div>
-          <ul class="space-y-1.5 text-xs text-slate-400">
-            <li><a href="/about" class="hover:text-white">About Us</a></li>
-            <li><a href="/privacy-policy" class="hover:text-white">Privacy Policy</a></li>
-            <li><a href="/contact" class="hover:text-white">Contact Us</a></li>
-            <li class="pt-1 text-slate-500">© {new Date().getFullYear()} SarkariFormTools.com</li>
+        <!-- Column 3: PDF & Exam Calculators -->
+        <div>
+          <div class="font-bold text-white text-xs uppercase tracking-wider mb-3">
+            PDF & Exam Calculators
+          </div>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="/pdf-compressor" class="hover:text-white transition">Target-KB PDF Compressor</a></li>
+            <li><a href="/jpg-to-pdf" class="hover:text-white transition">JPG to Multi-Page PDF Merger</a></li>
+            <li><a href="/unlock-pdf" class="hover:text-white transition">Unlock E-Aadhaar / Bank PDF</a></li>
+            <li><a href="/split-pdf" class="hover:text-white transition">PDF Page Remover & Splitter</a></li>
+            <li><a href="/age-calculator" class="hover:text-white transition">Exam Age & Eligibility Calculator</a></li>
+            <li><a href="/cgpa-calculator" class="hover:text-white transition">CGPA & Marks to Percentage</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Legal & Trust -->
+        <div>
+          <div class="font-bold text-white text-xs uppercase tracking-wider mb-3">
+            Information & Legal
+          </div>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="/" class="hover:text-white transition">All 10 Tools Directory</a></li>
+            <li><a href="/about" class="hover:text-white transition">About Us</a></li>
+            <li><a href="/privacy-policy" class="hover:text-white transition">Privacy Policy</a></li>
+            <li><a href="/contact" class="hover:text-white transition">Contact & Support</a></li>
           </ul>
         </div>
       </div>
-    </footer>
 
+      <!-- Bottom Disclaimer & Copyright Bar -->
+      <div class="border-t border-slate-800/90 bg-slate-950/60">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 text-center sm:text-left">
+          <p>
+            Disclaimer: SarkariFormTools.com is an independent utility platform and is not affiliated with SSC, UPSC, IBPS, NTA, KPSC, UIDAI, or any government body.
+          </p>
+          <p class="shrink-0 text-slate-400 font-medium">
+            © 2026 SarkariFormTools.com
+          </p>
+        </div>
+      </div>
+    </footer>
     <script>
       const menuBtn = document.getElementById('menu-toggle-btn');
       const toolsDrawer = document.getElementById('tools-drawer');

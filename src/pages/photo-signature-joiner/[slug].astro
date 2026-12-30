@@ -1,0 +1,94 @@
+---
+import '../../styles/global.css';
+import Layout from '../../layouts/Layout.astro';
+import { JOINER_PRESETS, type JoinerPreset } from '../../data/photoSigJoiner';
+import PhotoSigJoinerTool from '../../components/PhotoSigJoinerTool.astro';
+import ToolSeoContent from '../../components/ToolSeoContent.astro';
+
+export function getStaticPaths() {
+  return JOINER_PRESETS.map((preset) => ({
+    params: { slug: preset.slug },
+    props: { preset },
+  }));
+}
+
+interface Props {
+  preset: JoinerPreset;
+}
+
+const { preset } = Astro.props;
+---
+
+<Layout title={preset.title} description={preset.description}>
+  <main class="max-w-3xl mx-auto px-4 py-8">
+    <a href="/photo-signature-joiner" class="inline-flex items-center text-sm font-medium text-blue-700 hover:underline">
+      ← Back to Photo & Signature Joiner
+    </a>
+
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">{preset.title}</h1>
+    <p class="text-slate-600 text-sm mt-2">{preset.description}</p>
+
+    <div class="flex flex-wrap gap-2 my-4 text-xs font-semibold">
+      <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full">
+        Size: {preset.minKb}KB – {preset.maxKb}KB
+      </span>
+      <span class="bg-slate-200 text-slate-800 px-3 py-1 rounded-full">
+        Dimensions: {preset.dimensionLabel}
+      </span>
+      <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+        Format: Single JPG
+      </span>
+    </div>
+
+    <PhotoSigJoinerTool preset={preset} />
+
+    <section class="mt-8 bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+      <h2 class="text-lg font-bold text-slate-800">{preset.examName} Upload Rules</h2>
+      <ul class="list-disc list-inside text-sm text-slate-600 space-y-2 mt-3">
+        {preset.rules.map((rule) => (
+          <li>{rule}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wide mb-3">
+        Other Photo + Signature Joiner Presets
+      </h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {JOINER_PRESETS.filter((j) => j.slug !== preset.slug).map((item) => (
+          <a
+            href={`/photo-signature-joiner/${item.slug}`}
+            class="text-sm font-medium text-blue-800 bg-white hover:bg-blue-50 border border-slate-200 px-3.5 py-2.5 rounded-lg transition"
+          >
+            {item.examName} ({item.minKb}–{item.maxKb}KB)
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <ToolSeoContent
+      heading={`How to Merge Photo & Signature for ${preset.examName}`}
+      overview={`For ${preset.examName}, candidates must combine their passport photograph on top and signature below into one single JPG measuring ${preset.dimensionLabel} (${preset.minKb}KB–${preset.maxKb}KB). Our tool merges both images locally in your browser.`}
+      steps={[
+        "Upload your passport photo in Box 1 and your signature in Box 2.",
+        `Confirm dimensions (${preset.widthPx}×${preset.heightPx} px) and target size (${preset.targetKb} KB).`,
+        "Download your combined JPG file ready for portal upload."
+      ]}
+      tips={[
+        "Keep the white paper cleaner checked so your signature background blends cleanly.",
+        `Keep output size strictly between ${preset.minKb}KB and ${preset.maxKb}KB.`
+      ]}
+      faqs={[
+        {
+          question: `What are the exact ${preset.examName} combined photo and signature specs?`,
+          answer: `The combined JPG must be ${preset.dimensionLabel} and between ${preset.minKb}KB and ${preset.maxKb}KB.`
+        },
+        {
+          question: "Are my files uploaded to any server?",
+          answer: "No. Everything is processed 100% locally inside your browser."
+        }
+      ]}
+    />
+  </main>
+</Layout>

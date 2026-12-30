@@ -1,0 +1,79 @@
+---
+import '../../styles/global.css';
+import Layout from '../../layouts/Layout.astro';
+import { JOINER_PRESETS } from '../../data/photoSigJoiner';
+import PhotoSigJoinerTool from '../../components/PhotoSigJoinerTool.astro';
+import ToolSeoContent from '../../components/ToolSeoContent.astro';
+---
+
+<Layout
+  title="Photo and Signature Joiner Online Free (Merge into One JPG 20–50KB)"
+  description="Merge passport photo on top and signature below into one single JPG (200×300 px, 20KB–50KB) for UPPSC, BPSC, and State Police forms."
+>
+  <section class="bg-gradient-to-b from-slate-900 via-blue-950 to-blue-900 text-white py-10 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block bg-blue-700/70 border border-blue-500/40 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+        UPPSC • BPSC • STATE POLICE & TET FORMS
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        Photo & Signature Joiner (Single JPG Maker)
+      </h1>
+      <p class="text-blue-100 mt-2.5 text-sm sm:text-base max-w-2xl mx-auto">
+        Combine your passport photo on top and signature directly below into one single JPG under 50KB — 100% locally in your browser.
+      </p>
+    </div>
+  </section>
+
+  <main class="max-w-4xl mx-auto px-4 mt-6">
+    <PhotoSigJoinerTool preset={JOINER_PRESETS[0]} />
+
+    <section class="mt-12">
+      <h2 class="text-xl font-bold text-slate-900 mb-4">
+        Select State Exam Photo + Signature Preset (8 Presets)
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+        {JOINER_PRESETS.map((item) => (
+          <a
+            href={`/photo-signature-joiner/${item.slug}`}
+            class="group p-4 bg-white border border-slate-200 rounded-xl hover:border-blue-600 hover:shadow-md transition"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900 text-sm group-hover:text-blue-700 transition">
+                {item.examName}
+              </span>
+              <span class="text-blue-600 text-xs font-bold">→</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-1.5">{item.dimensionLabel}</div>
+            <div class="mt-2 inline-block text-[11px] font-semibold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">
+              {item.minKb}–{item.maxKb} KB
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <ToolSeoContent
+      heading="How to Merge Passport Photo & Signature into One Image"
+      overview="Several state recruitment commissions—such as UPPSC, BPSC, Rajasthan Police/SSO, and State TET boards—require applicants to upload a single combined JPG file containing the passport photograph on top and the signature attached directly below (typically 200×300 pixels and 20KB–50KB). Our Photo & Signature Joiner merges both files and cleans signature shadows automatically on your phone."
+      steps={[
+        "Tap Box 1 to upload your front-facing passport photograph.",
+        "Tap Box 2 to upload your signature signed on plain white paper.",
+        "Verify Total Width (200 px), Total Height (300 px), and Target KB (38 KB), then download your combined JPG."
+      ]}
+      tips={[
+        "Keep 'Clean Signature Paper to Pure White' checked so the bottom signature strip looks crisp without gray shadows.",
+        "Ensure your signature is written in running handwriting (not ALL CAPITAL letters)."
+      ]}
+      faqs={[
+        {
+          question: "Which exams require a combined Photo and Signature image?",
+          answer: "UPPSC OTR/PCS, BPSC, Rajasthan Police/SSO, HSSC Haryana, and several State Police and TET portals require photo and signature joined vertically in a single JPG."
+        },
+        {
+          question: "Are my photo and signature uploaded to any server?",
+          answer: "No. Both images are merged 100% locally inside your browser."
+        }
+      ]}
+    />
+  </main>
+</Layout>

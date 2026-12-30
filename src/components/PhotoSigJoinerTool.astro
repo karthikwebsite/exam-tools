@@ -1,0 +1,229 @@
+---
+import type { JoinerPreset } from '../data/photoSigJoiner';
+
+interface Props {
+  preset: JoinerPreset;
+}
+
+const { preset } = Astro.props;
+---
+
+<div
+  id="joiner-widget"
+  class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm"
+>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <!-- Upload 1: Passport Photo -->
+    <label class="flex flex-col items-center justify-center border-2 border-dashed border-blue-400 bg-blue-50/40 rounded-lg p-5 cursor-pointer hover:bg-blue-50 transition">
+      <span id="join-photo-label" class="text-sm font-bold text-blue-900 text-center">
+        1. Tap to Upload Passport Photo
+      </span>
+      <span class="text-[11px] text-slate-500 mt-1 text-center">
+        Placed in Top Section (75%)
+      </span>
+      <input id="join-photo-input" type="file" accept="image/*" class="hidden" />
+    </label>
+
+    <!-- Upload 2: Signature -->
+    <label class="flex flex-col items-center justify-center border-2 border-dashed border-slate-400 bg-slate-50 rounded-lg p-5 cursor-pointer hover:bg-slate-100 transition">
+      <span id="join-sig-label" class="text-sm font-bold text-slate-900 text-center">
+        2. Tap to Upload Signature
+      </span>
+      <span class="text-[11px] text-slate-500 mt-1 text-center">
+        Placed Below Photo (25%)
+      </span>
+      <input id="join-sig-input" type="file" accept="image/*" class="hidden" />
+    </label>
+  </div>
+
+  <!-- Dimension & KB Inputs -->
+  <div class="grid grid-cols-3 gap-3 mt-5">
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Total Width (px)</label>
+      <input id="join-width" type="number" value={preset.widthPx} class="w-full mt-1 px-3 py-2 border rounded-md text-sm" />
+    </div>
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Total Height (px)</label>
+      <input id="join-height" type="number" value={preset.heightPx} class="w-full mt-1 px-3 py-2 border rounded-md text-sm" />
+    </div>
+    <div>
+      <label class="block text-xs font-medium text-slate-600">Target Size (KB)</label>
+      <input id="join-kb" type="number" value={preset.targetKb} class="w-full mt-1 px-3 py-2 border rounded-md text-sm" />
+    </div>
+  </div>
+
+  <!-- Signature Paper Cleaner Toggle -->
+  <div class="mt-4 pt-4 border-t border-slate-100">
+    <label class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-700 cursor-pointer">
+      <input id="join-whiten-sig" type="checkbox" checked class="rounded text-blue-600" />
+      Clean Signature Paper to Pure White (Removes Mobile Shadows)
+    </label>
+  </div>
+
+  <!-- Preview & Download -->
+  <div id="join-result-box" class="hidden mt-6 p-4 bg-slate-50 rounded-lg border border-slate-200 flex flex-col items-center">
+    <div id="join-stats" class="text-xs font-medium text-slate-700 mb-3 text-center"></div>
+    <img id="join-preview-img" alt="Combined photo and signature preview" class="border border-slate-300 bg-white shadow-sm max-h-64" />
+    <a
+      id="join-download-btn"
+      download={`${preset.slug}-combined.jpg`}
+      class="mt-4 w-full sm:w-auto text-center bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-3 rounded-lg shadow transition cursor-pointer"
+    >
+      Download Combined JPG
+    </a>
+  </div>
+</div>
+
+<script>
+  const photoInput = document.getElementById('join-photo-input') as HTMLInputElement;
+  const sigInput = document.getElementById('join-sig-input') as HTMLInputElement;
+  const photoLabel = document.getElementById('join-photo-label')!;
+  const sigLabel = document.getElementById('join-sig-label')!;
+
+  const widthInput = document.getElementById('join-width') as HTMLInputElement;
+  const heightInput = document.getElementById('join-height') as HTMLInputElement;
+  const kbInput = document.getElementById('join-kb') as HTMLInputElement;
+  const whitenCheck = document.getElementById('join-whiten-sig') as HTMLInputElement;
+
+  const resultBox = document.getElementById('join-result-box')!;
+  const statsEl = document.getElementById('join-stats')!;
+  const previewImg = document.getElementById('join-preview-img') as HTMLImageElement;
+  const downloadBtn = document.getElementById('join-download-btn') as HTMLAnchorElement;
+
+  let photoImg: HTMLImageElement | null = null;
+  let sigImg: HTMLImageElement | null = null;
+
+  function loadImageFile(file: File): Promise<HTMLImageElement> {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.src = reader.result as string;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderCombined() {
+    if (!photoImg || !sigImg) return;
+
+    const width = Math.max(100, Number(widthInput.value) || 200);
+    const height = Math.max(150, Number(heightInput.value) || 300);
+    const targetKb = Math.max(10, Number(kbInput.value) || 38);
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d')!;
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, width, height);
+
+    const photoBoxH = Math.round(height * 0.74);
+    const sigBoxY = photoBoxH;
+    const sigBoxH = height - photoBoxH;
+
+    // 1. Draw Passport Photo in Top 74% (Cover Crop)
+    const pScale = Math.max(width / photoImg.width, photoBoxH / photoImg.height);
+    const pw = photoImg.width * pScale;
+    const ph = photoImg.height * pScale;
+    const px = (width - pw) / 2;
+    const py = (photoBoxH - ph) / 2;
+    ctx.drawImage(photoImg, px, py, pw, ph);
+
+    // Clear signature area cleanly
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, sigBoxY, width, sigBoxH);
+
+    // 2. Prepare Signature on Temporary Canvas for Optional White Cleaning
+    const sigCanvas = document.createElement('canvas');
+    sigCanvas.width = width;
+    sigCanvas.height = sigBoxH;
+    const sctx = sigCanvas.getContext('2d')!;
+    sctx.fillStyle = '#FFFFFF';
+    sctx.fillRect(0, 0, width, sigBoxH);
+
+    const padX = Math.round(width * 0.06);
+    const padY = Math.round(sigBoxH * 0.1);
+    const availW = width - padX * 2;
+    const availH = sigBoxH - padY * 2;
+    const sScale = Math.min(availW / sigImg.width, availH / sigImg.height);
+    const sw = sigImg.width * sScale;
+    const sh = sigImg.height * sScale;
+    sctx.drawImage(sigImg, (width - sw) / 2, (sigBoxH - sh) / 2, sw, sh);
+
+    if (whitenCheck.checked) {
+      const imgData = sctx.getImageData(0, 0, width, sigBoxH);
+      const data = imgData.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const brightness = (data[i] + data[i + 1] + data[i + 2]) / 3;
+        if (brightness > 165) {
+          data[i] = 255;
+          data[i + 1] = 255;
+          data[i + 2] = 255;
+        } else {
+          data[i] = Math.max(0, data[i] * 0.72);
+          data[i + 1] = Math.max(0, data[i + 1] * 0.72);
+          data[i + 2] = Math.max(0, data[i + 2] * 0.72);
+        }
+      }
+      sctx.putImageData(imgData, 0, 0);
+    }
+
+    ctx.drawImage(sigCanvas, 0, sigBoxY);
+
+    // Subtle divider line between photo and signature
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, sigBoxY);
+    ctx.lineTo(width, sigBoxY);
+    ctx.stroke();
+
+    // Binary search JPEG quality for target KB
+    let minQ = 0.1;
+    let maxQ = 0.98;
+    let bestDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+    for (let i = 0; i < 8; i++) {
+      const midQ = (minQ + maxQ) / 2;
+      const dataUrl = canvas.toDataURL('image/jpeg', midQ);
+      const sizeKb = Math.round((dataUrl.length * 3) / 4 / 1024);
+      if (sizeKb <= targetKb) {
+        bestDataUrl = dataUrl;
+        minQ = midQ;
+      } else {
+        maxQ = midQ;
+      }
+    }
+
+    const finalKb = Math.max(1, Math.round((bestDataUrl.length * 3) / 4 / 1024));
+    previewImg.src = bestDataUrl;
+    downloadBtn.href = bestDataUrl;
+    downloadBtn.textContent = `Download Combined JPG (${finalKb} KB)`;
+    statsEl.innerHTML = `Combined Photo + Signature Ready: <span class="text-green-700 font-bold">${finalKb} KB</span> (${width}×${height} px)`;
+    resultBox.classList.remove('hidden');
+  }
+
+  photoInput.addEventListener('change', async (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    photoLabel.textContent = `✓ Photo: ${file.name}`;
+    photoImg = await loadImageFile(file);
+    renderCombined();
+  });
+
+  sigInput.addEventListener('change', async (e) => {
+    const file = (e.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    sigLabel.textContent = `✓ Signature: ${file.name}`;
+    sigImg = await loadImageFile(file);
+    renderCombined();
+  });
+
+  whitenCheck.addEventListener('change', renderCombined);
+  [widthInput, heightInput, kbInput].forEach((el) => {
+    el.addEventListener('input', renderCombined);
+  });
+</script>

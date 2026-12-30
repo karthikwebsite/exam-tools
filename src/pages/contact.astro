@@ -4,33 +4,153 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout
-  title="Contact Us — SarkariFormTools.com"
-  description="Have a question, exam preset request, or bug report? Contact the SarkariFormTools.com team."
+  title="Contact & Support — SarkariFormTools.com"
+  description="Contact SarkariFormTools support for tool help, bug reports, or to request new Indian exam photo, signature, and PDF presets."
 >
-  <main class="max-w-3xl mx-auto px-4 py-10">
-    <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-xs space-y-5 text-slate-700 text-sm leading-relaxed">
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Contact Us</h1>
-
-      <p>
-        Have a suggestion for a new Indian exam preset, spotted a changed notification dimension, or need help using one of our tools? We would love to hear from you.
+  <section class="bg-gradient-to-b from-slate-900 via-blue-950 to-blue-900 text-white py-10 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block bg-blue-700/70 border border-blue-500/40 text-blue-100 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+        HELP DESK & PRESET REQUESTS
+      </span>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        Contact & Support Center
+      </h1>
+      <p class="text-blue-100 mt-2.5 text-sm sm:text-base max-w-2xl mx-auto">
+        Need help formatting a document, spotted an updated exam notification rule, or want to request a new exam preset? Reach out anytime.
       </p>
+    </div>
+  </section>
 
-      <div class="bg-blue-50 border border-blue-200 rounded-lg p-5 space-y-2">
-        <div class="text-xs font-bold uppercase tracking-wider text-blue-800">Direct Email Support</div>
-        <div class="text-base font-bold text-slate-900">
-          <a href="mailto:karthikwebsite3238@gmail.com" class="text-blue-700 hover:underline">
-            karthikwebsite3238@gmail.com
-          </a>
+  <main class="max-w-4xl mx-auto px-4 mt-8">
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+      <!-- Left Column: Direct Support & Guidelines (2 cols) -->
+      <div class="md:col-span-2 space-y-4">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-700">
+            Direct Email Support
+          </div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            For general inquiries, copyright notices, or advertising partnerships:
+          </p>
+          <div class="mt-3 p-3 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between gap-2">
+            <a
+              href="mailto:karthikwebsite3238@gmail.com"
+              class="text-xs sm:text-sm font-bold text-slate-900 hover:text-blue-700 truncate"
+            >
+              karthikwebsite3238@gmail.com
+            </a>
+            <button
+              id="copy-email-btn"
+              type="button"
+              class="shrink-0 text-[11px] font-semibold bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 px-2.5 py-1 rounded cursor-pointer"
+            >
+              Copy
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2.5">
+            Typical response time: <strong>24–48 business hours</strong> (Mon–Sat, IST).
+          </p>
         </div>
-        <p class="text-xs text-slate-600">
-          We typically respond within 24–48 business hours.
-        </p>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-xs">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-800">
+            Privacy Reminder
+          </div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+            Please <strong>do not attach</strong> sensitive personal documents such as your Aadhaar card, PAN card, or bank passbook when emailing support. All 10 tools run 100% locally on your device.
+          </p>
+        </div>
       </div>
 
-      <h2 class="text-lg font-bold text-slate-900 pt-2">Request a New Exam Preset</h2>
-      <p>
-        If your upcoming State PSC, Police, or Entrance exam has specific pixel or KB requirements not yet listed on our site, send us the official notification name and specs—we regularly add new exam presets based on student requests.
-      </p>
+      <!-- Right Column: Interactive Message & Preset Request Form (3 cols) -->
+      <div class="md:col-span-3 bg-white border border-slate-200 rounded-xl p-6 shadow-xs">
+        <h2 class="text-lg font-extrabold text-slate-900">
+          Send a Message or Request an Exam Preset
+        </h2>
+        <p class="text-xs text-slate-500 mt-1">
+          Fill out the details below—this opens your email app pre-filled so you can send with one tap.
+        </p>
+
+        <form id="contact-form" class="mt-4 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700">Your Name</label>
+              <input
+                id="c-name"
+                type="text"
+                required
+                placeholder="e.g., KARTHIK "
+                class="w-full mt-1 px-3 py-2 border border-slate-300 rounded-lg text-sm"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700">Inquiry Topic</label>
+              <select id="c-topic" class="w-full mt-1 px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
+                <option value="New Exam Preset Request">Request a New Exam Preset</option>
+                <option value="Tool Help / Bug Report">Tool Help / Report an Issue</option>
+                <option value="Dimension / Rule Update">Report Changed Exam Notification Specs</option>
+                <option value="Business / Advertising">Business / Advertising Inquiry</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700">Exam Name / Tool Name (Optional)</label>
+            <input
+              id="c-exam"
+              type="text"
+              placeholder="e.g., KPSC FDA 2026 Photo Size (200x230 px, 20-50KB)"
+              class="w-full mt-1 px-3 py-2 border border-slate-300 rounded-lg text-sm"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700">Message Details</label>
+            <textarea
+              id="c-message"
+              rows="4"
+              required
+              placeholder="Describe your question or share the official notification pixel/KB requirements..."
+              class="w-full mt-1 px-3 py-2 border border-slate-300 rounded-lg text-sm"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold py-2.5 px-4 rounded-lg shadow-xs transition cursor-pointer"
+          >
+            Compose & Send Email
+          </button>
+        </form>
+      </div>
     </div>
   </main>
 </Layout>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn') as HTMLButtonElement;
+  const contactForm = document.getElementById('contact-form') as HTMLFormElement;
+
+  copyBtn?.addEventListener('click', async () => {
+    await navigator.clipboard.writeText('karthikwebsite3238@gmail.com');
+    copyBtn.textContent = 'Copied!';
+    setTimeout(() => {
+      copyBtn.textContent = 'Copy';
+    }, 2000);
+  });
+
+  contactForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = (document.getElementById('c-name') as HTMLInputElement).value.trim();
+    const topic = (document.getElementById('c-topic') as HTMLSelectElement).value;
+    const exam = (document.getElementById('c-exam') as HTMLInputElement).value.trim();
+    const msg = (document.getElementById('c-message') as HTMLTextAreaElement).value.trim();
+
+    const subject = encodeURIComponent(`[SarkariFormTools] ${topic}${exam ? ` - ${exam}` : ''}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nTopic: ${topic}\n${exam ? `Exam / Tool: ${exam}\n` : ''}\nMessage:\n${msg}`
+    );
+
+    window.location.href = `mailto:karthikwebsite3238@https://gmail.com{subject}&body=${body}`;
+  });
+</script>

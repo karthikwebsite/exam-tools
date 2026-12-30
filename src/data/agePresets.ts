@@ -145,5 +145,57 @@ export const AGE_PRESETS: AgePreset[] = [
       "Enter your Date of Birth from your 10th / SSLC / Matriculation certificate.",
       "Select the exact 'Age as on' date mentioned in your application form."
     ]
+  },
+  {
+    slug: "agniveer-army-airforce-age-calculator",
+    examName: "Indian Army Agniveer / Airforce",
+    title: "Agniveer Age Limit Calculator 2026–2027 (17.5 to 21 Years Eligibility)",
+    description: "Check exact age eligibility (17½ to 21 years) for Indian Army Agniveer, Airforce Agniveer Vayu, and Navy SSR/MR.",
+    defaultCutoff: "2026-10-01",
+    minAge: 17,
+    maxAgeGen: 21,
+    rules: [
+      "Candidate must be between 17½ years and 21 years on the official enrollment cutoff date.",
+      "Verify exact born-between date range printed in your rally/intake notification."
+    ]
+  },
+  {
+    slug: "mpsc-tnpsc-age-calculator",
+    examName: "MPSC & TNPSC State PSC",
+    title: "MPSC (Maharashtra) & TNPSC (Tamil Nadu) Age Limit Calculator",
+    description: "Calculate exact age in Years, Months, and Days for MPSC Rajyaseva/Combine and TNPSC Group 1, 2, and 4 exams.",
+    defaultCutoff: "2026-07-01",
+    minAge: 18,
+    maxAgeGen: 38,
+    rules: [
+      "MPSC Open category limit is typically 19–38 years (43 years for Reserved categories).",
+      "TNPSC Group 4 general limit is 18–32 years (higher limits apply for reserved/graduate categories)."
+    ]
+  },
+  {
+    slug: "ctet-kvs-teaching-age-calculator",
+    examName: "KVS, NVS & Teaching Exams",
+    title: "KVS, NVS & DSSSB Teacher Recruitment Age Limit Calculator (PRT / TGT / PGT)",
+    description: "Check exact age eligibility for Kendriya Vidyalaya (KVS), Navodaya (NVS), and State TET/Teacher recruitment.",
+    defaultCutoff: "2026-08-01",
+    minAge: 18,
+    maxAgeGen: 30,
+    rules: [
+      "KVS/NVS General upper age limits: PRT 30 yrs, TGT 35 yrs, PGT 40 yrs (plus +10 yrs relaxation for Women candidates in KVS).",
+      "CTET itself has no upper age limit."
+    ]
+  },
+  {
+    slug: "rbi-nabard-sebi-age-calculator",
+    examName: "RBI Grade B, NABARD & SEBI",
+    title: "RBI Grade B, Assistant & NABARD Grade A Age Calculator (21 to 30 Years)",
+    description: "Verify exact age in years, months, and days for RBI Grade B, RBI Assistant, and NABARD notifications.",
+    defaultCutoff: "2026-07-01",
+    minAge: 21,
+    maxAgeGen: 30,
+    rules: [
+      "RBI Grade B and NABARD Grade A require age between 21 and 30 years (General).",
+      "OBC (+3 yrs) and SC/ST (+5 yrs) relaxation applies."
+    ]
   }
 ];

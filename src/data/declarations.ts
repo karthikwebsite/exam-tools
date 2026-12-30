@@ -157,5 +157,58 @@ export const DECLARATION_PRESETS: DeclarationPreset[] = [
       "Exact 240 × 240 pixels.",
       "Size between 20KB and 50KB in JPG format."
     ]
+  },
+  {
+    slug: "ibps-rrb-handwritten-declaration-resizer",
+    examName: "IBPS RRB (Office Assistant & Officer)",
+    title: "IBPS RRB Handwritten Declaration & Thumb Resizer (800×400 px)",
+    description: "Format handwritten declaration (50KB–100KB) and left thumb impression (20KB–50KB) for IBPS RRB Clerk and PO.",
+    widthPx: 800,
+    heightPx: 400,
+    dimensionLabel: "800 × 400 pixels",
+    minKb: 50,
+    maxKb: 100,
+    targetKb: 75,
+    docType: "declaration",
+    sampleText: "I, _______ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.",
+    rules: [
+      "Dimensions: 800 × 400 pixels, file size 50KB to 100KB in JPG format.",
+      "Write in English with black ink on plain white paper."
+    ]
+  },
+  {
+    slug: "nabard-sebi-handwritten-declaration-resizer",
+    examName: "NABARD & SEBI Grade A Declaration",
+    title: "NABARD & SEBI Handwritten Declaration Resizer (800×400 px, 50–100KB)",
+    description: "Resize handwritten declaration and left thumb impression to exact NABARD and SEBI portal specs.",
+    widthPx: 800,
+    heightPx: 400,
+    dimensionLabel: "800 × 400 pixels",
+    minKb: 50,
+    maxKb: 100,
+    targetKb: 75,
+    docType: "declaration",
+    sampleText: "I, _______ (Name of the candidate), hereby declare that all the information submitted by me in the application form is correct, true and valid. I will present the supporting documents as and when required.",
+    rules: [
+      "Black ink on white paper in candidate's own running handwriting.",
+      "Size strictly between 50KB and 100KB."
+    ]
+  },
+  {
+    slug: "ugc-net-neet-thumb-impression-resizer",
+    examName: "NTA Left & Right Hand Thumb / Fingers",
+    title: "NTA NEET / Exam Thumb & Finger Impression Resizer (10KB–200KB)",
+    description: "Clean and resize scanned thumb and finger impressions on white paper for NTA exam forms.",
+    widthPx: 300,
+    heightPx: 200,
+    dimensionLabel: "300 × 200 pixels",
+    minKb: 10,
+    maxKb: 100,
+    targetKb: 45,
+    docType: "thumb",
+    rules: [
+      "Ensure clear ridges without ink smudges.",
+      "Clean white background in JPG format."
+    ]
   }
 ];

@@ -114,5 +114,57 @@ export const CGPA_PRESETS: CgpaPreset[] = [
       "SSC and IBPS portals do not round off percentages — enter exact 2 decimal digits (e.g., 76.45%).",
       "Keep your conversion formula certificate handy during Document Verification."
     ]
+  },
+  {
+    slug: "anna-university-cgpa-to-percentage",
+    name: "Anna University CGPA to Percentage",
+    title: "Anna University CGPA to Percentage Calculator (Multiply by 10)",
+    description: "Convert Anna University 10-point CGPA and GPA into exact percentage up to 2 decimal places for GATE, TANCET, and PSU forms.",
+    formulaMode: "ten",
+    defaultValue: 8.35,
+    formulaText: "Anna University Formula: Percentage = CGPA × 10",
+    rules: [
+      "Anna University prescribes multiplying CGPA by 10 to obtain equivalent percentage.",
+      "First Class with Distinction requires CGPA ≥ 8.50."
+    ]
+  },
+  {
+    slug: "jntu-cgpa-to-percentage",
+    name: "JNTU Hyderabad & Kakinada CGPA to %",
+    title: "JNTU CGPA to Percentage Calculator Online Free ((CGPA - 0.5) / × 10)",
+    description: "Convert JNTUH and JNTUK engineering CGPA to exact percentage for TSPSC, APPSC, SSC, and IBPS application forms.",
+    formulaMode: "ten",
+    defaultValue: 8.1,
+    formulaText: "Standard 10-Point Scale: Percentage = CGPA × 10 (check regulation circular)",
+    rules: [
+      "Under R18/R22 regulations, check your consolidated marks memo for the exact conversion multiplier.",
+      "Outputs exact 2-decimal percentage."
+    ]
+  },
+  {
+    slug: "karnataka-sslc-puc-percentage-calculator",
+    name: "Karnataka SSLC (625) & 2nd PUC (600) %",
+    title: "Karnataka SSLC (Out of 625) & 2nd PUC (Out of 600) Percentage Calculator",
+    description: "Calculate exact SSLC and 2nd PUC percentage for KPSC, KEA KCET, and SSP Scholarship forms.",
+    formulaMode: "marks",
+    defaultValue: 540,
+    formulaText: "Percentage = (Marks Obtained ÷ 625 or 600) × 100",
+    rules: [
+      "Karnataka SSLC total maximum marks = 625; 2nd PUC total maximum marks = 600.",
+      "Enter exact 2 decimal places on KPSC and KEA portals."
+    ]
+  },
+  {
+    slug: "ugc-aicte-cgpa-to-percentage",
+    name: "UGC & AICTE General CGPA to Percentage",
+    title: "UGC & AICTE CGPA to Percentage Calculator for Govt Job Forms",
+    description: "Convert university CGPA into percentage when your college marks card does not specify a custom formula.",
+    formulaMode: "cbse",
+    defaultValue: 8.25,
+    formulaText: "Supports × 9.5 (CBSE), × 10 (AICTE/10-Point), and VTU formulas",
+    rules: [
+      "Always prioritize your own university's conversion certificate during Document Verification.",
+      "Switch between formulas anytime using the dropdown above."
+    ]
   }
 ];

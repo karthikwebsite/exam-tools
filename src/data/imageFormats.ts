@@ -114,5 +114,44 @@ export const FORMAT_PRESETS: FormatPreset[] = [
       "Android and iPhone screenshots are saved as PNG by default.",
       "Convert to JPG here before resizing to your target KB limit."
     ]
+  },
+  {
+    slug: "bmp-to-jpg-converter",
+    name: "BMP to JPG Converter",
+    title: "Convert BMP to JPG Online Free (Scanner Image Fix)",
+    description: "Convert heavy uncompressed BMP scanner files into lightweight JPG images ready for exam portals.",
+    fromFormat: "BMP",
+    toMime: "image/jpeg",
+    toExt: "jpg",
+    rules: [
+      "Desktop scanners often save photos and signatures as .bmp, which online portals block.",
+      "Converts instantly to standard .jpg with smaller file size."
+    ]
+  },
+  {
+    slug: "whatsapp-image-to-jpg-converter",
+    name: "WhatsApp Image to JPG Converter",
+    title: "Convert WhatsApp Downloaded Image (WEBP/JPEG) to JPG Online",
+    description: "Fix 'Unsupported file type' errors when uploading photos or documents received on WhatsApp.",
+    fromFormat: "WhatsApp Image",
+    toMime: "image/jpeg",
+    toExt: "jpg",
+    rules: [
+      "WhatsApp Web downloads often save in .webp format.",
+      "Outputs a clean standard .jpg file accepted by all government portals."
+    ]
+  },
+  {
+    slug: "photo-to-jpeg-for-govt-form",
+    name: "Convert Photo to JPEG for Govt Forms",
+    title: "Convert Any Image to Standard JPEG / JPG for Exam Portals",
+    description: "Turn PNG, WEBP, or BMP photos into compliant JPEG format for SSC, UPSC, IBPS, and PAN portals.",
+    fromFormat: "PNG / WEBP / BMP",
+    toMime: "image/jpeg",
+    toExt: "jpg",
+    rules: [
+      "Fills transparent backgrounds with pure white automatically.",
+      "100% browser-based privacy."
+    ]
   }
 ];

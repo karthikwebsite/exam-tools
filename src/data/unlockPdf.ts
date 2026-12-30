@@ -96,5 +96,38 @@ export const UNLOCK_PDF_PRESETS: UnlockPdfPreset[] = [
       "Government portals block encrypted PDFs for automated verification.",
       "Creates an unencrypted standard PDF in seconds."
     ]
+  },
+  {
+    slug: "unlock-sbi-hdfc-icici-statement-pdf",
+    name: "Unlock SBI, HDFC & ICICI Bank Statement PDF",
+    title: "Unlock SBI, HDFC, ICICI & Canara Bank Statement PDF Online Free",
+    description: "Permanently remove password protection from Indian bank statement PDFs locally on your phone.",
+    passwordHint: "SBI: Last 5 digits of Account No + DDMMYY of birth | HDFC: Customer ID | ICICI: First 4 letters of name + DDMM.",
+    rules: [
+      "100% browser-based decryption — bank statements never leave your device.",
+      "Saves a permanently unlocked PDF ready for EPFO or loan portals."
+    ]
+  },
+  {
+    slug: "unlock-cams-kfintech-cas-pdf",
+    name: "Unlock CAMS / KFintech Mutual Fund CAS PDF",
+    title: "Remove Password from CAMS & KFintech CAS Statement PDF Online",
+    description: "Unlock Consolidated Account Statement (CAS) PDFs locally in your browser with zero server uploads.",
+    passwordHint: "Usually the password you created while requesting the CAS email statement.",
+    rules: [
+      "Zero server uploads — safe for portfolio statements.",
+      "Outputs an unlocked PDF copy."
+    ]
+  },
+  {
+    slug: "unlock-electricity-gas-bill-pdf",
+    name: "Unlock Utility / Electricity Bill PDF for Address Proof",
+    title: "Unlock BESCOM / Electricity & Gas Bill PDF for Passport & PAN KYC",
+    description: "Remove password protection from downloaded utility bill PDFs before uploading as address proof.",
+    passwordHint: "Usually your Consumer Number, Account ID, or registered mobile number.",
+    rules: [
+      "Passport Seva and PAN portals reject password-protected address proof PDFs.",
+      "Unlocks instantly in your browser."
+    ]
   }
 ];

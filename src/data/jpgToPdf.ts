@@ -129,5 +129,53 @@ export const JPG_TO_PDF_PRESETS: JpgToPdfPreset[] = [
       "Output PDF strictly under 300KB.",
       "No password protection."
     ]
+  },
+  {
+    slug: "kea-kcet-jpg-to-pdf-converter",
+    examName: "KEA KCET / PGCET JPG to PDF",
+    title: "KEA KCET & PGCET Document JPG to PDF Merger Under 200KB",
+    description: "Combine SSLC marks card, Study Certificate, and RD Caste/Income photos into a single PDF under 200KB for KEA Karnataka.",
+    targetKb: 180,
+    docExamples: "SSLC Marks Card, 7-Year Study Certificate, Caste/Income Certificate",
+    rules: [
+      "Keep merged PDF strictly under 200KB for KEA document upload.",
+      "Ensure RD numbers and QR codes remain sharp."
+    ]
+  },
+  {
+    slug: "epfo-passbook-cheque-jpg-to-pdf",
+    examName: "EPFO Passbook & Cheque to PDF",
+    title: "Convert Cancelled Cheque or Bank Passbook Photo to PDF Under 300KB",
+    description: "Turn mobile photos of your cancelled cheque or bank passbook first page into a clean PDF under 300KB for EPFO PF claims.",
+    targetKb: 250,
+    docExamples: "Cancelled Cheque, Bank Passbook First Page",
+    rules: [
+      "Account holder name, account number, and IFSC code must be clearly readable.",
+      "Output PDF compressed cleanly under 300KB."
+    ]
+  },
+  {
+    slug: "caste-income-certificate-jpg-to-pdf",
+    examName: "Caste & Income Certificate to PDF",
+    title: "Convert Caste & Income Certificate Photo to PDF Under 100KB",
+    description: "Convert mobile-clicked Caste, Income, EWS, or Domicile certificate photos into a single PDF under 100KB.",
+    targetKb: 92,
+    docExamples: "Caste Certificate, Income Certificate, EWS, Domicile",
+    rules: [
+      "Output guaranteed under 100KB for strict scholarship and PSC portals.",
+      "100% browser-based privacy."
+    ]
+  },
+  {
+    slug: "parivahan-driving-license-jpg-to-pdf",
+    examName: "Parivahan Driving License JPG to PDF",
+    title: "Convert Aadhaar & Age Proof Photos to PDF Under 200KB for Parivahan",
+    description: "Merge front and back Aadhaar or 10th marksheet photos into one PDF under 200KB for Sarathi Parivahan.",
+    targetKb: 180,
+    docExamples: "Aadhaar Front & Back, 10th Marks Card, Form 1A",
+    rules: [
+      "Sarathi Parivahan requires PDF uploads under 200KB–500KB.",
+      "Zero server uploads."
+    ]
   }
 ];

@@ -96,5 +96,38 @@ export const SPLIT_PDF_PRESETS: SplitPdfPreset[] = [
       "Unlock your E-Aadhaar first if it is password-protected.",
       "100% local processing on your phone."
     ]
+  },
+  {
+    slug: "extract-10th-12th-certificate-from-pdf",
+    name: "Extract 10th / SSLC Certificate from Combined PDF",
+    title: "Extract 10th / SSLC Marks Card Page from Combined Document PDF",
+    description: "Separate your 10th / SSLC age-proof certificate from a multi-page marksheet PDF for SSC, UPSC, and KPSC forms.",
+    defaultRange: "1",
+    rules: [
+      "Tap only the page number containing your 10th / SSLC marks card.",
+      "Preserves original barcode and seal sharpness."
+    ]
+  },
+  {
+    slug: "extract-caste-income-page-from-pdf",
+    name: "Extract Caste / Income Certificate Page from PDF",
+    title: "Split & Extract Category Certificate Page from Multi-Page PDF",
+    description: "Keep only the valid Caste, EWS, or Income certificate page before uploading to scholarship or exam portals.",
+    defaultRange: "1",
+    rules: [
+      "Removes extra instruction pages automatically.",
+      "100% browser-based privacy."
+    ]
+  },
+  {
+    slug: "remove-first-or-middle-page-pdf",
+    name: "Remove Specific Pages from PDF Online",
+    title: "Delete Any Page (First, Middle, or Last) from PDF Online Free",
+    description: "Unselect unwanted pages in a multi-page PDF and download a clean PDF containing only the pages you need.",
+    defaultRange: "1-2",
+    rules: [
+      "Use the interactive Page chips to toggle pages on or off.",
+      "Zero server uploads and no watermarks."
+    ]
   }
 ];

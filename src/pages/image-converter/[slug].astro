@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { FORMAT_PRESETS, type FormatPreset } from '../../data/imageFormats';
@@ -67,5 +68,29 @@ const { preset } = Astro.props;
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading={`How to Use Our ${preset.name} Online`}
+      overview={`Indian exam and citizen portals strictly validate file extensions and image encoding. Our free ${preset.name} converts ${preset.fromFormat} files into ${preset.toExt.toUpperCase()} format instantaneously inside your phone or computer browser without uploading your image to any server.`}
+      steps={[
+        `Tap the upload box above and select your ${preset.fromFormat} image from your phone gallery or file manager.`,
+        `Confirm output format is set to ${preset.toExt.toUpperCase()} and adjust the quality slider if needed.`,
+        `Tap Download ${preset.toExt.toUpperCase()} to save your converted file immediately.`
+      ]}
+      tips={[
+        `When converting transparent PNG screenshots into JPG, our tool automatically fills transparent areas with a clean white background.`,
+        `After converting to ${preset.toExt.toUpperCase()}, you can resize the file to exact exam KB limits using our Photo or Signature Resizer.`
+      ]}
+      faqs={[
+        {
+          question: `Why do government portals reject ${preset.fromFormat} files?`,
+          answer: `Most government recruitment and ID portals only accept standard JPEG/JPG encoding and reject screenshots or modern web formats. Converting to ${preset.toExt.toUpperCase()} solves this error immediately.`
+        },
+        {
+          question: `Is this ${preset.name} free and private?`,
+          answer: `Yes. All image processing runs 100% locally in your browser with zero server uploads and no watermarks.`
+        }
+      ]}
+    />
   </main>
 </Layout>

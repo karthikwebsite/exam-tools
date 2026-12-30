@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { AGE_PRESETS, type AgePreset } from '../../data/agePresets';
@@ -67,5 +68,29 @@ const { preset } = Astro.props;
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading={`How to Check ${preset.examName} Age Eligibility & Category Relaxation`}
+      overview={`To apply for ${preset.examName}, candidates must meet the prescribed age bracket (${preset.maxAgeGen === 99 ? `minimum ${preset.minAge} years` : `${preset.minAge} to ${preset.maxAgeGen} years for General category`}) calculated as of the official cutoff date (${preset.defaultCutoff}). Use the calculator above to verify your exact age in Years, Months, and Days.`}
+      steps={[
+        `Enter your exact Date of Birth as recorded on your 10th / SSLC / Matriculation certificate.`,
+        `Verify the cutoff date (${preset.defaultCutoff}) or adjust it to match the latest ${preset.examName} notification.`,
+        `Select your reservation category (General, OBC +3 yrs, SC/ST +5 yrs, or PwBD) to view your exact eligibility status.`
+      ]}
+      tips={[
+        `Only your Class 10 / Matriculation certificate Date of Birth is accepted by ${preset.examName} during Document Verification.`,
+        `If claiming OBC, EWS, or PwBD age relaxation, ensure your certificate is valid for the current recruitment cycle.`
+      ]}
+      faqs={[
+        {
+          question: `What is the general age limit for ${preset.examName}?`,
+          answer: `${preset.maxAgeGen === 99 ? `The minimum qualifying age is ${preset.minAge} years as of ${preset.defaultCutoff}.` : `The standard General category age limit is ${preset.minAge} to ${preset.maxAgeGen} years as of ${preset.defaultCutoff}, plus applicable category relaxations.`}`
+        },
+        {
+          question: `How much upper age relaxation do OBC and SC/ST candidates get?`,
+          answer: `Standard government norms grant +3 years upper age relaxation for OBC-NCL candidates and +5 years for SC/ST candidates.`
+        }
+      ]}
+    />
   </main>
 </Layout>

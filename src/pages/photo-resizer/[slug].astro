@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { EXAM_PRESETS, type ExamPreset } from '../../data/exams';
@@ -67,5 +68,31 @@ const { preset } = Astro.props;
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading={`How to Resize Your ${preset.examName} Photo (${preset.minKb}KB to ${preset.maxKb}KB)`}
+      overview={`Applying for ${preset.examName} requires a recent passport-size photograph formatted to ${preset.dimensionLabel} and strictly between ${preset.minKb}KB and ${preset.maxKb}KB in JPG/JPEG format. Our free browser tool resizes, compresses, and optionally prints your Name and Date of Photo without uploading your image to any server.`}
+      steps={[
+        `Tap the upload box above and select your passport photo from your phone gallery or PC.`,
+        `Verify that Width (${preset.widthPx} px), Height (${preset.heightPx} px), and Target KB (${preset.targetKb} KB) match your ${preset.examName} form requirements.`,
+        `If your ${preset.examName} notification requires Name and Date printed on the photo, check the Name & Date Strip box and type your details.`,
+        `Tap Download Ready JPG and upload the saved file directly to the ${preset.examName} portal.`
+      ]}
+      tips={[
+        `Keep your ${preset.examName} photo file size comfortably between ${preset.minKb}KB and ${preset.maxKb}KB so the portal accepts it on the first try.`,
+        `Use a plain white or light-colored background with both ears and face clearly visible.`,
+        `Do not upload edited selfies, group photos, or photos wearing dark sunglasses.`
+      ]}
+      faqs={[
+        {
+          question: `What is the exact photo size and dimension for ${preset.examName}?`,
+          answer: `For ${preset.examName}, your photograph should be ${preset.dimensionLabel} with a file size strictly between ${preset.minKb}KB and ${preset.maxKb}KB in JPG/JPEG format.`
+        },
+        {
+          question: `Is my ${preset.examName} photo uploaded to any server?`,
+          answer: `No. All resizing, cropping, and Name/Date rendering happen 100% locally inside your web browser.`
+        }
+      ]}
+    />
   </main>
 </Layout>

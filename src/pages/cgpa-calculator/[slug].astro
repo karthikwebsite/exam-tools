@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { CGPA_PRESETS, type CgpaPreset } from '../../data/cgpaPresets';
@@ -59,5 +60,29 @@ const { preset } = Astro.props;
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading={`How to Use ${preset.name} for Exam Application Forms`}
+      overview={`Online application forms for SSC, UPSC, IBPS, SBI, RRB, and KPSC require candidates to enter exact percentage marks up to two decimal places. Use our ${preset.name} (${preset.formulaText}) to get accurate, error-free figures in seconds.`}
+      steps={[
+        `Select either CGPA/SGPA mode or Total Marks mode at the top of the calculator.`,
+        `Enter your exact CGPA (out of 10) or Marks Obtained and Total Maximum Marks as printed on your marks card.`,
+        `Copy the exact 2-decimal percentage displayed for your application form.`
+      ]}
+      tips={[
+        `Always check the reverse side of your marks card or university circular to confirm your institution's official conversion formula.`,
+        `Enter both decimal places (for example, 74.58%) without rounding off unless the portal specifically instructs otherwise.`
+      ]}
+      faqs={[
+        {
+          question: `What formula does ${preset.name} use?`,
+          answer: `${preset.formulaText}. You can also switch between CBSE (× 9.5), Direct 10-Point (× 10), VTU ((CGPA - 0.75) × 10), Mumbai University, and Total Marks modes anytime.`
+        },
+        {
+          question: `Should I round off my percentage on SSC or IBPS forms?`,
+          answer: `No. Recruitment portals like SSC and IBPS strictly require exact percentage up to two decimal places.`
+        }
+      ]}
+    />
   </main>
 </Layout>

@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { SIGNATURE_PRESETS, type SignaturePreset } from '../../data/signatures';
@@ -82,5 +83,30 @@ const { preset } = Astro.props;
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading={`How to Prepare & Resize Your ${preset.examName} Signature (${preset.minKb}KB–${preset.maxKb}KB)`}
+      overview={`For ${preset.examName} online registration, your scanned signature must measure ${preset.dimensionLabel} and stay strictly between ${preset.minKb}KB and ${preset.maxKb}KB in JPG format. Our tool automatically removes gray phone-camera paper shadows and sharpens ink strokes locally on your device.`}
+      steps={[
+        `Sign in running handwriting with a black or blue ballpoint pen on plain unruled white paper.`,
+        `Click a clear photo in bright light and upload it using the box above.`,
+        `Keep 'Clean Paper Background to Pure White' enabled so the background turns pure white while keeping file size under ${preset.maxKb}KB.`,
+        `Download your ready ${preset.examName} signature JPG.`
+      ]}
+      tips={[
+        `Never write your signature in ALL CAPITAL / BLOCK letters—${preset.examName} portals reject block-letter signatures.`,
+        `Crop tightly around your signature before uploading so the ink fills the ${preset.dimensionLabel} frame cleanly.`
+      ]}
+      faqs={[
+        {
+          question: `What are the exact ${preset.examName} signature size and pixel rules?`,
+          answer: `The ${preset.examName} signature image must be ${preset.dimensionLabel} and strictly between ${preset.minKb}KB and ${preset.maxKb}KB in JPG/JPEG format.`
+        },
+        {
+          question: `How do I remove gray shadows from my mobile signature photo?`,
+          answer: `Our built-in White Background Cleaner automatically turns shadowed paper pixels into pure white while deepening ink contrast.`
+        }
+      ]}
+    />
   </main>
 </Layout>

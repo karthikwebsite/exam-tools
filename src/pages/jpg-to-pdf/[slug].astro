@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { JPG_TO_PDF_PRESETS, type JpgToPdfPreset } from '../../data/jpgToPdf';
@@ -68,5 +69,30 @@ const { preset } = Astro.props;
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading={`How to Convert & Merge Photos into One PDF (${preset.examName})`}
+      overview={`Use our ${preset.examName} tool to combine mobile photos of ${preset.docExamples} into a single ordered PDF compressed to ~${preset.targetKb}KB. Everything runs 100% inside your phone browser with zero server uploads.`}
+      steps={[
+        `Tap the upload box above and select one or multiple JPG/PNG photos from your gallery.`,
+        `Use the ↑ and ↓ buttons to arrange your document pages in exact order.`,
+        `Confirm Target Max PDF Size (${preset.targetKb}KB) and tap Merge & Compress to PDF.`,
+        `Download your single combined PDF file.`
+      ]}
+      tips={[
+        `Hold your phone flat above the document in good lighting so borders are straight and text is crisp.`,
+        `For front-and-back ID cards, place the front photo as Page 1 and the back photo as Page 2.`
+      ]}
+      faqs={[
+        {
+          question: `Can I combine multiple JPG photos into a single PDF under ${preset.targetKb + 15}KB?`,
+          answer: `Yes. Select all required photos, arrange their order, and our tool merges and compresses them into one PDF around ${preset.targetKb}KB.`
+        },
+        {
+          question: `Is this JPG to PDF merger safe for Aadhaar and marksheets?`,
+          answer: `Yes. Your photos never leave your device—all PDF creation happens offline in your browser.`
+        }
+      ]}
+    />
   </main>
 </Layout>

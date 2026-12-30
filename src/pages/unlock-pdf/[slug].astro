@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { UNLOCK_PDF_PRESETS, type UnlockPdfPreset } from '../../data/unlockPdf';
@@ -64,5 +65,29 @@ const { preset } = Astro.props;
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading={`How to ${preset.name} Safely in Your Browser`}
+      overview={`Government portals such as EPFO, NSDL PAN, Passport Seva, and KPSC reject encrypted or password-protected PDFs during upload. Our ${preset.name} decrypts your file 100% locally on your device so your sensitive password and personal document never travel over the internet.`}
+      steps={[
+        `Tap the upload box above and select your locked PDF file.`,
+        `Enter the document's current password (${preset.passwordHint}).`,
+        `Tap Unlock PDF Permanently and download your unlocked PDF copy.`
+      ]}
+      tips={[
+        `Always double-check uppercase letters and birth year/date format when entering E-Aadhaar or e-PAN passwords.`,
+        `After unlocking your PDF, you can compress it under 200KB or 300KB using our Target-KB PDF Compressor.`
+      ]}
+      faqs={[
+        {
+          question: `Is it safe to unlock my Aadhaar or bank statement PDF here?`,
+          answer: `Yes. Decryption happens entirely inside your own browser's memory—neither your PDF file nor your password is ever transmitted to any server.`
+        },
+        {
+          question: `Will the unlocked PDF stay permanently unlocked?`,
+          answer: `Yes. The downloaded file is saved without encryption so you can open, print, or upload it to any portal without entering a password again.`
+        }
+      ]}
+    />
   </main>
 </Layout>

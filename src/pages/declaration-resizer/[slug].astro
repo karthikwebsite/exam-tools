@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { DECLARATION_PRESETS, type DeclarationPreset } from '../../data/declarations';
@@ -76,5 +77,29 @@ const { preset } = Astro.props;
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading={`How to Format ${preset.examName} (${preset.minKb}KB–${preset.maxKb}KB)`}
+      overview={`Uploading your ${preset.examName} requires exact dimensions of ${preset.dimensionLabel} and a file size strictly between ${preset.minKb}KB and ${preset.maxKb}KB in JPG format. Our browser tool formats your image and cleans gray paper shadows automatically.`}
+      steps={[
+        `${preset.docType === 'declaration' ? 'Write the official declaration text in English with black ink on plain white paper in your own running handwriting.' : 'Stamp your left thumb cleanly onto a blue or black ink pad and press onto plain white paper without smudging.'}`,
+        `Click a clear photo in bright daylight and upload it using the box above.`,
+        `Verify Width (${preset.widthPx} px), Height (${preset.heightPx} px), and Target KB (${preset.targetKb} KB), then tap Download Ready JPG.`
+      ]}
+      tips={[
+        `Keep 'Clean Paper Background to Pure White' checked so indoor lighting shadows do not cause portal rejection.`,
+        `Never write handwritten declarations in ALL CAPITAL letters or have someone else write them for you.`
+      ]}
+      faqs={[
+        {
+          question: `What are the exact ${preset.examName} dimensions and file size limits?`,
+          answer: `Your ${preset.examName} image must measure ${preset.dimensionLabel} and stay strictly between ${preset.minKb}KB and ${preset.maxKb}KB in JPG/JPEG format.`
+        },
+        {
+          question: `Are my banking exam documents uploaded to any server?`,
+          answer: `No. Every image is resized and cleaned 100% locally inside your phone or PC browser.`
+        }
+      ]}
+    />
   </main>
 </Layout>

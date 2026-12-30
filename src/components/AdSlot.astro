@@ -1,0 +1,33 @@
+---
+interface Props {
+  slotType: 'top-banner' | 'bottom-banner';
+}
+
+const { slotType } = Astro.props;
+
+// Flip this to true once you paste your Google AdSense / Adsterra / Monetag banner code below
+const ADS_ENABLED = false;
+---
+
+{ADS_ENABLED && (
+  <aside
+    aria-label="Advertisement"
+    class="my-6 w-full flex flex-col items-center justify-center overflow-hidden"
+  >
+    <span class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">
+      Advertisement
+    </span>
+
+    <div class="w-full max-w-3xl min-h-[90px] sm:min-h-[100px] bg-slate-50 border border-slate-200/80 rounded-lg flex items-center justify-center p-2">
+      {slotType === 'top-banner' && (
+        <!-- PASTE TOP BANNER AD CODE (Google AdSense Responsive / Adsterra 728x90 or 320x50) HERE -->
+        <div id="ad-slot-top" class="w-full text-center"></div>
+      )}
+
+      {slotType === 'bottom-banner' && (
+        <!-- PASTE BOTTOM BANNER AD CODE (Google AdSense Multiplex/Display / Adsterra Native Banner) HERE -->
+        <div id="ad-slot-bottom" class="w-full text-center"></div>
+      )}
+    </div>
+  </aside>
+)}

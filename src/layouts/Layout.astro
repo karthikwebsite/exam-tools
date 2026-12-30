@@ -1,4 +1,5 @@
 ---
+import AdSlot from '../components/AdSlot.astro';
 interface Props {
   title: string;
   description: string;
@@ -44,6 +45,7 @@ const schemaData = {
 
     <!-- Google Rich Snippet Schema -->
     <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+    <!-- GLOBAL AD NETWORK SCRIPTS (Paste Google AdSense / Monetag / Adsterra Head Script Here) --> 
   </head>
   <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-sans antialiased">
     <!-- Top Brand Header -->
@@ -148,7 +150,15 @@ const schemaData = {
 
     <!-- Main Page Content -->
     <div class="flex-1">
-      <slot />
+      <div class="max-w-5xl mx-auto px-4">
+  <AdSlot slotType="top-banner" />
+</div>
+
+<slot />
+
+<div class="max-w-5xl mx-auto px-4">
+  <AdSlot slotType="bottom-banner" />
+</div>
     </div>
 
     <!-- Trust & AdSense-Ready Footer -->

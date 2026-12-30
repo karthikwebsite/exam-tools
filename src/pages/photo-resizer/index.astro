@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { EXAM_PRESETS } from '../../data/exams';
@@ -50,5 +51,35 @@ import PhotoResizerTool from '../../components/PhotoResizerTool.astro';
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading="How to Resize Passport Photos for Indian Govt Exams (20KB to 50KB)"
+      overview="Indian recruitment boards such as SSC, UPSC, IBPS, SBI, RRB Railway, NTA NEET/JEE, and KPSC enforce strict pixel dimensions and file size limits (usually 20KB to 50KB) for candidate photographs. Our browser-based Exam Photo Resizer adjusts width, height, and compression automatically while optionally printing your Name and Date of Photo at the bottom."
+      steps={[
+        "Tap the upload box above and select your passport-size photo (JPG or PNG) from your phone or computer.",
+        "Enter the required pixel width, height, and target KB size—or click one of the 15 official exam presets above.",
+        "If required by your notification (such as SSC or NEET), check the Name & Date Strip option and type your full name and photo date.",
+        "Preview the exact output KB size and tap Download Ready JPG."
+      ]}
+      tips={[
+        "Use a recent front-facing photo taken against a plain white or light-colored background without shadows.",
+        "Avoid wearing caps, dark glasses, or heavy filters—exam portals reject edited selfies.",
+        "If your photo is originally a mobile screenshot (.png), our tool automatically converts it into compliant .jpg format."
+      ]}
+      faqs={[
+        {
+          question: "How do I resize a photo between 20KB and 50KB without losing clarity?",
+          answer: "Upload your photo and set Max Size to 42KB. Our binary-search JPEG compressor finds the highest possible visual sharpness that stays strictly under your target KB limit."
+        },
+        {
+          question: "Is Name and Date of Photo mandatory for SSC and NEET forms?",
+          answer: "Many SSC, NEET, and State PSC notifications require your Name and Date of Photo printed clearly on a white strip at the bottom. Check your latest official notification and toggle our Name & Date Strip box if needed."
+        },
+        {
+          question: "Does this tool upload my passport photo to a server?",
+          answer: "No. All resizing and text rendering happen 100% locally inside your browser."
+        }
+      ]}
+    />
   </main>
 </Layout>

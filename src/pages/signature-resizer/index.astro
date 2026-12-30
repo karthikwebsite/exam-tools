@@ -1,4 +1,6 @@
 ---
+import ToolSeoContent from '../components/ToolSeoContent.astro';
+import ToolSeoContent from '../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { SIGNATURE_PRESETS } from '../../data/signatures';
@@ -56,5 +58,31 @@ import SignatureResizerTool from '../../components/SignatureResizerTool.astro';
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading="How to Clean & Resize Exam Signatures to 10KB–20KB"
+      overview="Most online application rejections happen because phone-clicked signature photos have gray or yellow paper shadows, or exceed the strict 10KB–20KB file size cap. Our Exam Signature Resizer automatically whitens paper backgrounds, deepens ink contrast, and compresses your signature to exact portal specifications."
+      steps={[
+        "Sign on plain unruled white paper using a black or blue ballpoint pen and click a clear photo in good light.",
+        "Upload the signature image above and choose your exam dimensions (such as 140×60 px for IBPS or 400×200 px for SSC).",
+        "Keep 'Clean Paper Background to Pure White' checked to remove mobile camera shadows automatically.",
+        "Download your crisp, portal-ready signature JPG."
+      ]}
+      tips={[
+        "Always sign in running handwriting—signatures written in ALL CAPITAL letters are rejected during document verification.",
+        "Crop closely around your signature before uploading so the ink fills the box clearly.",
+        "Keep the final file size between 12KB and 18KB when a portal asks for 10KB–20KB."
+      ]}
+      faqs={[
+        {
+          question: "Why does my phone signature photo look gray or dark on portals?",
+          answer: "Mobile cameras automatically dim white paper under indoor lighting. Enabling our Pure White Paper Cleaner converts gray paper pixels into pure #FFFFFF white while sharpening your ink strokes."
+        },
+        {
+          question: "Should I sign with black ink or blue ink?",
+          answer: "Black ballpoint ink on unruled white paper gives the highest contrast and is universally accepted across SSC, UPSC, IBPS, SBI, NEET, and KPSC portals."
+        }
+      ]}
+    />
   </main>
 </Layout>

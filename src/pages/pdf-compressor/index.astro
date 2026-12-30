@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { PDF_PRESETS } from '../../data/pdfs';
@@ -56,5 +57,30 @@ import PdfCompressorTool from '../../components/PdfCompressorTool.astro';
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading="Compress PDF Marksheets & Certificates Under 100KB, 200KB, or 300KB"
+      overview="Government exam portals, scholarship websites (NSP/SSP), EPFO, and NSDL PAN portals strictly cap PDF uploads at 100KB, 200KB, or 300KB. Our Target-KB PDF Compressor renders each page locally in your browser and optimizes resolution so your marksheets, caste certificates, and ID proofs stay clearly legible under the exact KB limit."
+      steps={[
+        "Tap the upload box above and select your PDF document from your phone or computer.",
+        "Enter your portal's maximum allowed KB (e.g., 92KB for a 100KB limit, or 185KB for a 200KB limit).",
+        "Select Standard Clear or High Text Sharpness depending on whether your document has small fonts or barcodes.",
+        "Tap Compress PDF Now and download your compressed file."
+      ]}
+      tips={[
+        "If your PDF is password-protected (such as E-Aadhaar or a bank statement), unlock it first using Tool #08 before compressing.",
+        "For multi-page PDFs where you only need page 1, remove extra pages first with Tool #09 so page 1 keeps maximum sharpness."
+      ]}
+      faqs={[
+        {
+          question: "How can I compress a 2MB scanned marksheet PDF under 200KB?",
+          answer: "Upload your 2MB PDF, set Target Max Size to 185KB, and click Compress PDF Now. Our tool automatically calibrates page DPI and JPEG quality to stay strictly below 200KB."
+        },
+        {
+          question: "Is it safe to compress Aadhaar, caste certificates, and marksheets here?",
+          answer: "Yes. Unlike server-based PDF compressors, your PDF is processed entirely inside your browser's memory and is never uploaded over the internet."
+        }
+      ]}
+    />
   </main>
 </Layout>

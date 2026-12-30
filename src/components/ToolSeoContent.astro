@@ -1,0 +1,73 @@
+---
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  heading: string;
+  overview: string;
+  steps: string[];
+  tips: string[];
+  faqs: FaqItem[];
+}
+
+const { heading, overview, steps, tips, faqs } = Astro.props;
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.answer
+    }
+  }))
+};
+---
+
+<section class="mt-14 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-xs space-y-8 text-slate-700">
+  <div>
+    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">{heading}</h2>
+    <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">{overview}</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+    <div class="bg-slate-50 border border-slate-200 rounded-lg p-5">
+      <h3 class="text-base font-bold text-slate-900 mb-3">How to Use This Tool on Mobile & PC</h3>
+      <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        {steps.map((step) => (
+          <li>{step}</li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="bg-slate-50 border border-slate-200 rounded-lg p-5">
+      <h3 class="text-base font-bold text-slate-900 mb-3">How to Avoid Portal Rejection</h3>
+      <ul class="list-disc list-inside space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        {tips.map((tip) => (
+          <li>{tip}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="pt-2">
+    <h3 class="text-lg font-bold text-slate-900 mb-4">Frequently Asked Questions (FAQs)</h3>
+    <div class="space-y-3">
+      {faqs.map((faq) => (
+        <details class="group border border-slate-200 rounded-lg p-4 bg-white">
+          <summary class="font-semibold text-sm text-slate-900 cursor-pointer flex items-center justify-between">
+            <span>{faq.question}</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</section>

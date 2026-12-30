@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { CGPA_PRESETS } from '../../data/cgpaPresets';
@@ -53,5 +54,29 @@ import CgpaCalculatorTool from '../../components/CgpaCalculatorTool.astro';
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading="How to Convert CGPA, SGPA & Total Marks to Exact Percentage for Forms"
+      overview="Indian recruitment forms (SSC, UPSC, IBPS, SBI, RRB, and KPSC) require candidates to enter their exact aggregate percentage up to two decimal places. Because universities use different conversion rules—such as CBSE's × 9.5 multiplier, VTU Karnataka's (CGPA - 0.75) × 10 formula, or direct × 10 scaling—our calculator gives you the exact figure without manual calculation errors."
+      steps={[
+        "Choose either 'CGPA / SGPA to Percentage' or 'Total Marks to Percentage' at the top of the calculator.",
+        "Enter your CGPA (out of 10) and select your board/university formula (CBSE, VTU, Direct 10-Point, or Mumbai University)—or enter Marks Obtained and Maximum Marks.",
+        "Copy the exact 2-decimal percentage displayed for your online application form."
+      ]}
+      tips={[
+        "Always follow the conversion formula printed on the reverse side of your marks card or official university circular.",
+        "For Karnataka SSLC (out of 625) and 2nd PUC (out of 600), switch to 'Total Marks to Percentage' and tap the quick total buttons."
+      ]}
+      faqs={[
+        {
+          question: "What is the official VTU CGPA to percentage formula in Karnataka?",
+          answer: "Under Visvesvaraya Technological University (VTU) CBCS regulations, Percentage = (CGPA - 0.75) × 10. For example, a 7.85 CGPA equals 71.00%."
+        },
+        {
+          question: "How do I convert CBSE Class 10 or 12 CGPA to percentage?",
+          answer: "Multiply your overall CGPA by 9.5 (Percentage = CGPA × 9.5) as per CBSE's official conversion rule."
+        }
+      ]}
+    />
   </main>
 </Layout>

@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { SPLIT_PDF_PRESETS } from '../../data/splitPdf';
@@ -53,5 +54,29 @@ import SplitPdfTool from '../../components/SplitPdfTool.astro';
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading="Extract Specific Pages or Delete Unwanted Pages from a PDF"
+      overview="Multi-page bank statements, combined semester marksheets, and scanned certificate bundles often contain extra or blank pages that push your file over portal size limits. Our PDF Page Remover & Splitter lets you select only the exact pages you need—such as Page 1 of your bank passbook showing IFSC and Account Number—without uploading your file anywhere."
+      steps={[
+        "Upload your multi-page PDF document using the box above.",
+        "Tap the interactive Page buttons (Page 1, Page 2, etc.) or type page ranges like '1, 3, 4-6' to choose which pages to keep.",
+        "Tap Extract Selected Pages & Create PDF to download your trimmed PDF immediately."
+      ]}
+      tips={[
+        "When uploading a bank passbook or statement to EPFO or scholarship portals, extracting only Page 1 keeps your account details clear while cutting file size dramatically.",
+        "If your PDF is password-protected, unlock it first using Tool #08 before splitting pages."
+      ]}
+      faqs={[
+        {
+          question: "How do I extract just the first page of a multi-page bank statement PDF?",
+          answer: "Upload your bank statement PDF, ensure only 'Page 1' is highlighted, and click Extract Selected Pages & Create PDF."
+        },
+        {
+          question: "Does splitting a PDF reduce the quality of my marksheet?",
+          answer: "No. Pages are copied directly without re-encoding, preserving 100% of your original scan resolution."
+        }
+      ]}
+    />
   </main>
 </Layout>

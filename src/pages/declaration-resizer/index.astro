@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { DECLARATION_PRESETS } from '../../data/declarations';
@@ -69,5 +70,29 @@ import DeclarationResizerTool from '../../components/DeclarationResizerTool.astr
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading="How to Prepare Handwritten Declaration & Thumb Impression for IBPS & SBI"
+      overview="Banking recruitment portals—including IBPS PO, IBPS Clerk, IBPS RRB, SBI PO, SBI Clerk, RBI, and LIC—require candidates to upload a Handwritten Declaration (800×400 pixels, 50KB–100KB) and a Left Thumb Impression (240×240 pixels, 20KB–50KB). Our Banking Exam Resizer formats both images to exact pixel and KB rules while cleaning gray paper shadows."
+      steps={[
+        "Write the exact official declaration text in English with black ink on plain white paper (do not write in ALL CAPITAL letters).",
+        "For your Left Thumb Impression, press your left thumb cleanly onto a blue or black stamp pad and stamp onto white paper without smudging.",
+        "Upload the photo above, select either Handwritten Declaration (800×400) or Left Thumb Impression (240×240), and download your ready JPG."
+      ]}
+      tips={[
+        "Ensure the handwritten declaration is written in your own running handwriting—declarations written by someone else or typed will lead to disqualification.",
+        "SBI notifications require including your Date of Birth inside the declaration text, whereas IBPS uses the standard text shown above."
+      ]}
+      faqs={[
+        {
+          question: "What are the exact IBPS dimensions and file size for Handwritten Declaration?",
+          answer: "IBPS requires 800 × 400 pixels (10 cm × 5 cm) and a file size strictly between 50KB and 100KB in JPG/JPEG format."
+        },
+        {
+          question: "Which thumb impression should I upload if I don't have a left thumb?",
+          answer: "As per IBPS and SBI guidelines, upload your Left Thumb Impression. Only if an applicant does not have a left thumb may they upload their Right Thumb Impression."
+        }
+      ]}
+    />
   </main>
 </Layout>

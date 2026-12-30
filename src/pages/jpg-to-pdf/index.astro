@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { JPG_TO_PDF_PRESETS } from '../../data/jpgToPdf';
@@ -56,5 +57,30 @@ import JpgToPdfTool from '../../components/JpgToPdfTool.astro';
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading="Merge Multiple Mobile Photos into One Compressed PDF"
+      overview="When applying for SSC, UPSC, KPSC, PAN Card, or Passport Seva on your phone, you often need to combine front and back photos of your Aadhaar card or multiple semester marksheets into a single PDF under 200KB or 300KB. Our JPG to Multi-Page PDF Merger combines, reorders, and compresses your photos in one step."
+      steps={[
+        "Tap the upload area and select one or multiple JPG/PNG photos from your phone gallery.",
+        "Use the ↑ and ↓ buttons to arrange your pages in exact order (for example, Front page first, Back page second).",
+        "Set your Target Max PDF Size (such as 185KB for a 200KB portal limit) and tap Merge & Compress to PDF.",
+        "Download your single combined PDF ready for portal upload."
+      ]}
+      tips={[
+        "Click photos in bright daylight held flat above the document so edges are straight and text is sharp.",
+        "Use Standard Clear (1200px) for 2–4 page PDFs to keep the file size comfortably under 200KB–300KB."
+      ]}
+      faqs={[
+        {
+          question: "Can I merge front and back Aadhaar photos into one PDF under 200KB?",
+          answer: "Yes. Select both front and back photos, set Target Max PDF Size to 180KB, and click Merge & Compress to PDF."
+        },
+        {
+          question: "Is there a limit on how many photos I can merge?",
+          answer: "There is no hard limit, though for strict 200KB–300KB government upload caps, merging 1 to 6 pages gives the cleanest text readability."
+        }
+      ]}
+    />
   </main>
 </Layout>

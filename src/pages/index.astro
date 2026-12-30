@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Layout from '../layouts/Layout.astro';
+import ToolSeoContent from '../components/ToolSeoContent.astro';
 
 const TOOLS = [
   { num: '01', name: 'Exam Photo Resizer', desc: 'Resize passport photos to 20KB–50KB with Name & Date strip.', href: '/photo-resizer', tag: 'SSC • UPSC • RRB' },
@@ -87,5 +88,36 @@ const TOOLS = [
         ))}
       </div>
     </section>
+
+	<ToolSeoContent
+      heading="Why Use SarkariFormTools for Indian Government Exam Forms?"
+      overview="Filling out online recruitment and citizen portal forms in India—such as SSC, UPSC, IBPS, SBI, RRB Railway, NTA NEET/JEE, KPSC, NSDL PAN Card, and Passport Seva—requires strict compliance with pixel dimensions, file sizes (10KB to 300KB), and document formats. Unlike cloud converters that upload your personal photos and Aadhaar PDFs to remote servers, every utility on SarkariFormTools runs 100% locally inside your phone or computer browser."
+      steps={[
+        "Select the exact tool you need from the 10-tool suite above (Photo Resizer, Signature Cleaner, PDF Compressor, PDF Unlocker, etc.).",
+        "Upload your JPG, PNG, or PDF file directly from your phone gallery or file manager—no registration or login is needed.",
+        "Adjust pixel dimensions, Name & Date strip, or target KB size (or pick an official exam preset).",
+        "Download your portal-ready file immediately with zero watermarks and zero server uploads."
+      ]}
+      tips={[
+        "Always check whether your notification asks for JPG/JPEG (used for photos & signatures) or PDF (used for marksheets & caste certificates).",
+        "Never upload password-protected E-Aadhaar or bank statement PDFs directly—unlock them first using Tool #08.",
+        "For signature uploads, use plain unruled white paper and enable our White Background Cleaner to remove mobile camera shadows.",
+        "Keep file sizes slightly below the maximum limit (e.g., 42KB for a 20KB–50KB limit) so portal validators accept them smoothly."
+      ]}
+      faqs={[
+        {
+          question: "Are my photos, signatures, and Aadhaar PDFs uploaded to any server?",
+          answer: "No. All 10 tools on SarkariFormTools.com process files 100% locally on your device using HTML5 Canvas and client-side JavaScript. Your files never leave your phone or computer."
+        },
+        {
+          question: "Are all 10 tools completely free with no watermarks?",
+          answer: "Yes. Every tool and exam preset on SarkariFormTools.com is completely free to use with no daily usage limits, no sign-up walls, and no watermarks."
+        },
+        {
+          question: "Which exams and portals are supported?",
+          answer: "We provide dedicated presets for SSC (CGL, CHSL, GD, MTS), UPSC (CSE, NDA, CDS), IBPS & SBI Banking, RRB Railway, NTA NEET UG & JEE Main, State PSCs (KPSC, UPPSC, BPSC), NSDL PAN Card, Indian Passport Seva, and EPFO."
+        }
+      ]}
+    />
   </main>
 </Layout>

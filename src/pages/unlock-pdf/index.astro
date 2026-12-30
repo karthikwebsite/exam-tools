@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { UNLOCK_PDF_PRESETS } from '../../data/unlockPdf';
@@ -53,5 +54,29 @@ import UnlockPdfTool from '../../components/UnlockPdfTool.astro';
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading="How to Permanently Remove Password from E-Aadhaar & Bank PDFs"
+      overview="Downloaded UIDAI E-Aadhaar PDFs, NSDL/UTI e-PAN cards, and bank statement PDFs come encrypted with an open password. Government portals such as EPFO, Passport Seva, NSDL PAN, and scholarship portals block password-protected PDFs during upload. Our browser-based PDF Unlocker removes the password locally on your device so your sensitive credentials never travel over the internet."
+      steps={[
+        "Select your password-protected E-Aadhaar, e-PAN, or bank passbook PDF above.",
+        "Enter the document's current password (for E-Aadhaar, enter the first 4 letters of your name in CAPITAL + your Year of Birth, e.g., RAVI1998).",
+        "Tap Unlock PDF Permanently and download your unlocked, portal-ready PDF."
+      ]}
+      tips={[
+        "For e-PAN PDFs (NSDL/UTIITSL), the default password is your full Date of Birth in DDMMYYYY format (e.g., 15081999).",
+        "After unlocking your Aadhaar or passbook PDF, you can compress it under 200KB–300KB using Tool #03."
+      ]}
+      faqs={[
+        {
+          question: "Is it safe to enter my E-Aadhaar password here?",
+          answer: "Yes. Decryption runs 100% locally inside your browser's memory using JavaScript. Neither your PDF file nor your password is ever sent to any server."
+        },
+        {
+          question: "Why does EPFO reject my bank passbook or Aadhaar PDF?",
+          answer: "EPFO and most government portals cannot read encrypted files and display an error if a PDF requires a password to open. Saving an unlocked copy fixes this immediately."
+        }
+      ]}
+    />
   </main>
 </Layout>

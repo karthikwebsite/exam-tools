@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { AGE_PRESETS } from '../../data/agePresets';
@@ -56,5 +57,29 @@ import AgeCalculatorTool from '../../components/AgeCalculatorTool.astro';
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading="How Sarkari Exam Age Cutoff & Category Relaxation Work"
+      overview="Every Indian recruitment notification—including SSC CGL/CHSL, UPSC CSE, IBPS PO/Clerk, RRB Railway, and KPSC—calculates candidate age as of a specific crucial cutoff date (such as 1st January or 1st August). Even being one day over or under the limit results in disqualification. Our Exam Age Calculator computes your exact age in Years, Months, and Days along with official category relaxations."
+      steps={[
+        "Enter your exact Date of Birth as printed on your 10th / SSLC / Matriculation certificate.",
+        "Enter the 'Age As On' cutoff date specified in your exam notification (or select an exam preset above).",
+        "Choose your reservation category (General, OBC +3 yrs, SC/ST +5 yrs, or PwBD) to verify eligibility instantly."
+      ]}
+      tips={[
+        "Only the Date of Birth recorded on your Class 10 / Matriculation certificate is accepted as valid proof by SSC, UPSC, and IBPS.",
+        "To claim OBC (+3 yrs) or EWS status, ensure your certificate is issued within the financial year validity window required by the notification."
+      ]}
+      faqs={[
+        {
+          question: "What is the standard upper age relaxation for OBC and SC/ST candidates?",
+          answer: "Under Central Government recruitment rules (SSC, UPSC, IBPS, RRB), OBC-NCL candidates receive +3 years and SC/ST candidates receive +5 years upper age relaxation. In Karnataka (KPSC), Categories 2A/2B/3A/3B receive +3 years and SC/ST/Cat-1 receive +5 years."
+        },
+        {
+          question: "How does UPSC calculate age for Civil Services (IAS/IPS)?",
+          answer: "UPSC calculates candidate age strictly as on 1st August of the examination year."
+        }
+      ]}
+    />
   </main>
 </Layout>

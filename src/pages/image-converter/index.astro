@@ -1,4 +1,5 @@
 ---
+import ToolSeoContent from '../components/ToolSeoContent.astro';
 import '../../styles/global.css';
 import Layout from '../../layouts/Layout.astro';
 import { FORMAT_PRESETS } from '../../data/imageFormats';
@@ -53,5 +54,29 @@ import ImageFormatConverterTool from '../../components/ImageFormatConverterTool.
         ))}
       </div>
     </section>
+
+    <ToolSeoContent
+      heading="Convert PNG, WEBP & Mobile Screenshots to Portal-Ready JPG"
+      overview="Android and iPhone devices save screenshots in PNG format, while WhatsApp and modern browsers often save downloaded photos as WEBP. Because Indian government portals (SSC, UPSC, IBPS, NTA, PAN, and Passport) strictly reject PNG and WEBP files, our Image Format Converter transforms any image into a clean, standard JPG file locally on your device."
+      steps={[
+        "Tap the upload box above and choose any PNG, WEBP, JPEG, JFIF, or BMP image from your device.",
+        "Select your target output format (JPG/JPEG for government portals, PNG for lossless graphics, or WEBP for web use).",
+        "Adjust the quality slider if needed and tap Download to save your converted file immediately."
+      ]}
+      tips={[
+        "Transparent PNG backgrounds are automatically filled with pure white when converted to JPG so your photo or signature never turns black.",
+        "After converting a screenshot to JPG, you can use Tool #01 or Tool #02 to resize it to exact KB limits."
+      ]}
+      faqs={[
+        {
+          question: "Why do exam portals reject PNG screenshots even when the KB size is small?",
+          answer: "Most government portal uploaders validate file headers and strictly require standard JPEG/JPG encoding. Converting your PNG screenshot to JPG resolves the 'Invalid file format' error immediately."
+        },
+        {
+          question: "Does converting PNG to JPG upload my image to a server?",
+          answer: "No. Conversion happens instantaneously inside your phone or computer browser using HTML5 Canvas."
+        }
+      ]}
+    />
   </main>
 </Layout>

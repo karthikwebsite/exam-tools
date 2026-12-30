@@ -270,5 +270,175 @@ export const EXAM_PRESETS: ExamPreset[] = [
       "Adds clean white strip at bottom.",
       "Auto-compresses to 20KB–50KB."
     ]
+  },
+  {
+    slug: "cuet-ug-pg-photo-resizer",
+    examName: "NTA CUET (UG & PG)",
+    title: "CUET Photo Resizer 10KB to 200KB Online (3.5cm × 4.5cm)",
+    description: "Resize and format passport photograph for NTA CUET UG and PG registration to exact 3.5cm × 4.5cm and 10KB–200KB.",
+    widthPx: 350,
+    heightPx: 450,
+    dimensionLabel: "3.5 cm × 4.5 cm (350×450 px)",
+    minKb: 10,
+    maxKb: 200,
+    targetKb: 65,
+    requireNameDate: false,
+    rules: [
+      "Photograph must be 80% face coverage without mask against a white background.",
+      "File size strictly between 10KB and 200KB in JPG/JPEG format."
+    ]
+  },
+  {
+    slug: "gate-jam-photo-resizer",
+    examName: "GATE & IIT JAM",
+    title: "GATE Photo Resizer 5KB to 200KB Online (240×320 to 480×640 px)",
+    description: "Convert passport photo to exact 480×640 pixels and 5KB–200KB for GATE and IIT JAM GOAPS portal.",
+    widthPx: 480,
+    heightPx: 640,
+    dimensionLabel: "480 × 640 px (3:4 Aspect Ratio)",
+    minKb: 5,
+    maxKb: 200,
+    targetKb: 80,
+    requireNameDate: false,
+    rules: [
+      "Aspect ratio must be 3:4 (minimum 240×320 px, maximum 480×640 px).",
+      "Plain white background with 60–70% face area."
+    ]
+  },
+  {
+    slug: "agniveer-army-airforce-photo-resizer",
+    examName: "Indian Army Agniveer / Airforce",
+    title: "Agniveer Photo Resizer 10KB to 20KB & 20KB to 50KB Online",
+    description: "Resize passport photo for Join Indian Army Agniveer, Airforce Agniveer Vayu, and Navy recruitment forms.",
+    widthPx: 350,
+    heightPx: 450,
+    dimensionLabel: "3.5 cm × 4.5 cm",
+    minKb: 10,
+    maxKb: 50,
+    targetKb: 28,
+    requireNameDate: true,
+    rules: [
+      "Check whether your rally notification asks for 10KB–20KB or 20KB–50KB.",
+      "Airforce Agniveer requires candidate Name and Date of Photo printed clearly at the bottom."
+    ]
+  },
+  {
+    slug: "kea-kcet-pgcet-photo-resizer",
+    examName: "KEA Karnataka (KCET / PGCET)",
+    title: "KEA KCET & PGCET Photo Resizer 5KB to 40KB Online (Karnataka)",
+    description: "Resize candidate photo under 40KB for KEA KCET, PGCET, and Karnataka NEET counselling registration.",
+    widthPx: 200,
+    heightPx: 230,
+    dimensionLabel: "200 × 230 pixels",
+    minKb: 5,
+    maxKb: 40,
+    targetKb: 28,
+    requireNameDate: false,
+    rules: [
+      "File size must be strictly between 5KB and 40KB in JPG format.",
+      "Clear front-facing passport photo against a light background."
+    ]
+  },
+  {
+    slug: "mpsc-maharashtra-photo-resizer",
+    examName: "MPSC (Maharashtra PSC)",
+    title: "MPSC Photo Resizer 20KB to 50KB Online (200 × 230 Pixels)",
+    description: "Format passport photo for MPSC Rajyaseva, Combine Group B/C, and Technical recruitment portals.",
+    widthPx: 200,
+    heightPx: 230,
+    dimensionLabel: "200 × 230 pixels",
+    minKb: 20,
+    maxKb: 50,
+    targetKb: 35,
+    requireNameDate: false,
+    rules: [
+      "Dimensions: 200 × 230 pixels, size strictly 20KB to 50KB.",
+      "Plain white or light-colored background."
+    ]
+  },
+  {
+    slug: "tnpsc-tamil-nadu-photo-resizer",
+    examName: "TNPSC (Tamil Nadu PSC)",
+    title: "TNPSC OTR Photo Resizer 20KB to 50KB (3.5cm × 4.5cm + Name/Date)",
+    description: "Resize photo with Name & Date strip to 20KB–50KB for TNPSC One Time Registration, Group 1, Group 2, and Group 4.",
+    widthPx: 350,
+    heightPx: 450,
+    dimensionLabel: "3.5 cm × 4.5 cm (350×450 px)",
+    minKb: 20,
+    maxKb: 50,
+    targetKb: 36,
+    requireNameDate: true,
+    rules: [
+      "TNPSC OTR requires Name of Applicant and Date of Photo printed at the bottom of the photograph.",
+      "File size strictly between 20KB and 50KB in JPG format."
+    ]
+  },
+  {
+    slug: "rpsc-rajasthan-photo-resizer",
+    examName: "RPSC (Rajasthan PSC)",
+    title: "RPSC SSO OTR Photo Resizer 50KB to 100KB Online (240 × 320 px)",
+    description: "Resize passport photo to 240×320 pixels and 50KB–100KB for Rajasthan SSO ID and RPSC RAS forms.",
+    widthPx: 240,
+    heightPx: 320,
+    dimensionLabel: "240 × 320 pixels",
+    minKb: 50,
+    maxKb: 100,
+    targetKb: 72,
+    requireNameDate: false,
+    rules: [
+      "Rajasthan SSO OTR requires file size between 50KB and 100KB.",
+      "Dimensions: 240 × 320 pixels in JPEG format."
+    ]
+  },
+  {
+    slug: "wbpsc-west-bengal-photo-resizer",
+    examName: "WBPSC (West Bengal PSC)",
+    title: "WBPSC Photo Resizer 20KB to 100KB Online (138 × 177 Pixels)",
+    description: "Resize photograph to exact 138×177 pixels and 20KB–100KB for WBCS and WBPSC Clerkship forms.",
+    widthPx: 138,
+    heightPx: 177,
+    dimensionLabel: "138 × 177 pixels (3.5cm × 4.5cm)",
+    minKb: 20,
+    maxKb: 100,
+    targetKb: 45,
+    requireNameDate: false,
+    rules: [
+      "Dimensions: 138 × 177 pixels.",
+      "File size strictly between 20KB and 100KB in JPG format."
+    ]
+  },
+  {
+    slug: "parivahan-driving-license-photo-resizer",
+    examName: "Parivahan Driving License (Sarathi)",
+    title: "Parivahan Driving License Photo Resizer Under 20KB (200 × 230 px)",
+    description: "Resize photo to 200×230 pixels and strictly under 20KB for Sarathi Parivahan Learner and Driving License applications.",
+    widthPx: 200,
+    heightPx: 230,
+    dimensionLabel: "200 × 230 pixels",
+    minKb: 5,
+    maxKb: 20,
+    targetKb: 16,
+    requireNameDate: false,
+    rules: [
+      "Sarathi Parivahan portal strictly rejects photos above 20KB.",
+      "Dimensions must be 200 × 230 pixels in JPG/JPEG format."
+    ]
+  },
+  {
+    slug: "cat-mba-exam-photo-resizer",
+    examName: "IIM CAT MBA Exam",
+    title: "CAT Exam Photo Resizer Online (30mm × 45mm, Under 80KB / 1MB)",
+    description: "Format passport photograph to exact 30mm × 45mm ratio for IIM CAT registration.",
+    widthPx: 300,
+    heightPx: 450,
+    dimensionLabel: "30 mm × 45 mm (300×450 px)",
+    minKb: 20,
+    maxKb: 80,
+    targetKb: 55,
+    requireNameDate: false,
+    rules: [
+      "Plain white background, photograph not older than 6 months.",
+      "Standard JPG/JPEG format."
+    ]
   }
 ];

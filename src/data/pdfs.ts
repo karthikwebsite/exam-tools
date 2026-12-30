@@ -205,5 +205,70 @@ export const PDF_PRESETS: PdfPreset[] = [
       "Output guaranteed under 150KB.",
       "Processed 100% offline in your browser."
     ]
+  },
+  {
+    slug: "kea-kcet-pgcet-pdf-compressor",
+    examName: "KEA KCET / PGCET PDF Compressor",
+    title: "KEA KCET & PGCET Document PDF Compressor Under 150KB / 200KB",
+    description: "Compress SSLC marks card, Study Certificate, and Caste/Income PDFs under 150KB–200KB for KEA Karnataka verification.",
+    maxKb: 150,
+    targetKb: 135,
+    docExamples: "SSLC Marks Card, 7-Year Study Certificate, Nadakacheri RD Certificate",
+    rules: [
+      "Keep scanned certificate PDFs under 150KB–200KB.",
+      "Ensure RD certificate number and QR code remain clearly legible."
+    ]
+  },
+  {
+    slug: "gate-cuet-pdf-compressor",
+    examName: "GATE & CUET Certificate PDF Compressor",
+    title: "GATE & NTA CUET Category Certificate PDF Compressor (10KB–300KB)",
+    description: "Compress OBC-NCL, EWS, SC/ST, and PwD certificate PDFs between 10KB and 300KB for GATE and CUET forms.",
+    maxKb: 300,
+    targetKb: 220,
+    docExamples: "Category Certificate, PwD Certificate, Provisional Degree PDF",
+    rules: [
+      "NTA CUET and GATE portals require PDF files strictly under 300KB.",
+      "100% browser-based privacy — zero server uploads."
+    ]
+  },
+  {
+    slug: "parivahan-driving-license-pdf-compressor",
+    examName: "Parivahan Driving License PDF Compressor",
+    title: "Sarathi Parivahan PDF Compressor Under 200KB (Age & Address Proof)",
+    description: "Shrink Aadhaar, Birth Certificate, or Form-1A medical certificate PDF under 200KB for Parivahan portal.",
+    maxKb: 200,
+    targetKb: 175,
+    docExamples: "Aadhaar PDF, 10th Marks Card, Form 1A Medical Certificate",
+    rules: [
+      "Sarathi Parivahan limits document uploads to 200KB–500KB in PDF format.",
+      "Unlock password-protected Aadhaar PDFs first using Tool #08."
+    ]
+  },
+  {
+    slug: "caste-income-certificate-pdf-compressor",
+    examName: "Caste & Income Certificate PDF Compressor",
+    title: "Compress Caste & Income Certificate PDF Under 100KB Online Free",
+    description: "Reduce Nadakacheri, e-District, and MahaOnline Caste/Income certificate PDFs under 100KB cleanly.",
+    maxKb: 100,
+    targetKb: 90,
+    docExamples: "Caste Certificate, Income Certificate, EWS Certificate, Domicile",
+    rules: [
+      "Output PDF guaranteed strictly under 100KB.",
+      "Preserves digital signature tick mark and barcode clarity."
+    ]
+  },
+  {
+    slug: "compress-pdf-to-250kb",
+    examName: "Compress PDF to 250KB",
+    title: "Compress PDF to 250KB Online Free (Exact KB Target)",
+    description: "Reduce multi-page marksheet or ID proof PDFs under 250KB instantly on your mobile phone.",
+    maxKb: 250,
+    targetKb: 230,
+    docExamples: "Marksheets, Degree Certificates, Bank Passbook PDF",
+    rules: [
+      "Output guaranteed under 250KB.",
+      "Processed 100% offline in your browser."
+    ]
   }
 ];

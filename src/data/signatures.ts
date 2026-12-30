@@ -270,5 +270,141 @@ export const SIGNATURE_PRESETS: SignaturePreset[] = [
       "Automatically removes yellow/gray paper shadows.",
       "Sharpens black/blue ink strokes."
     ]
+  },
+  {
+    slug: "cuet-ug-pg-signature-resizer",
+    examName: "NTA CUET (UG & PG)",
+    title: "CUET Signature Resizer 4KB to 30KB Online (3.5cm × 1.5cm)",
+    description: "Resize and clean signature background for NTA CUET UG and PG registration to 4KB–30KB.",
+    widthPx: 350,
+    heightPx: 150,
+    dimensionLabel: "3.5 cm × 1.5 cm",
+    minKb: 4,
+    maxKb: 30,
+    targetKb: 16,
+    photoSlug: "cuet-ug-pg-photo-resizer",
+    rules: [
+      "Full signature in running handwriting with black ink on white paper.",
+      "File size strictly between 4KB and 30KB in JPG/JPEG format."
+    ]
+  },
+  {
+    slug: "gate-jam-signature-resizer",
+    examName: "GATE & IIT JAM",
+    title: "GATE Signature Resizer 5KB to 150KB Online (560 × 160 px)",
+    description: "Format signature image to 560×160 pixels and 5KB–150KB for GATE and IIT JAM GOAPS portal.",
+    widthPx: 560,
+    heightPx: 160,
+    dimensionLabel: "560 × 160 pixels (2cm × 7cm)",
+    minKb: 5,
+    maxKb: 150,
+    targetKb: 45,
+    photoSlug: "gate-jam-photo-resizer",
+    rules: [
+      "Sign inside a 2cm × 7cm rectangular box using black or dark blue ink.",
+      "Signature must cover 70–80% of the image area."
+    ]
+  },
+  {
+    slug: "kea-kcet-pgcet-signature-resizer",
+    examName: "KEA Karnataka (KCET / PGCET)",
+    title: "KEA KCET & PGCET Signature Resizer 5KB to 40KB Online (Karnataka)",
+    description: "Resize signature under 40KB for KEA KCET, PGCET, and Karnataka NEET counselling registration.",
+    widthPx: 140,
+    heightPx: 60,
+    dimensionLabel: "140 × 60 pixels",
+    minKb: 5,
+    maxKb: 40,
+    targetKb: 18,
+    photoSlug: "kea-kcet-pgcet-photo-resizer",
+    rules: [
+      "File size strictly between 5KB and 40KB in JPG format.",
+      "Use black or blue ballpoint pen on plain white paper."
+    ]
+  },
+  {
+    slug: "mpsc-tnpsc-signature-resizer",
+    examName: "MPSC & TNPSC State PSC",
+    title: "MPSC & TNPSC Signature Resizer 10KB to 20KB Online (140 × 60 px)",
+    description: "Compress signature to 10KB–20KB with pure white paper cleaner for MPSC and TNPSC OTR portals.",
+    widthPx: 140,
+    heightPx: 60,
+    dimensionLabel: "140 × 60 pixels (3.5cm × 1.5cm)",
+    minKb: 10,
+    maxKb: 20,
+    targetKb: 15,
+    photoSlug: "mpsc-maharashtra-photo-resizer",
+    rules: [
+      "File size between 10KB and 20KB in JPG/JPEG format.",
+      "Running handwriting only (block letters rejected)."
+    ]
+  },
+  {
+    slug: "agniveer-army-airforce-signature-resizer",
+    examName: "Indian Army Agniveer / Airforce",
+    title: "Agniveer Signature Resizer 10KB to 20KB & 10KB to 50KB Online",
+    description: "Resize signature for Join Indian Army Agniveer, Airforce Agniveer Vayu, and Navy forms.",
+    widthPx: 350,
+    heightPx: 150,
+    dimensionLabel: "3.5 cm × 1.5 cm",
+    minKb: 10,
+    maxKb: 20,
+    targetKb: 15,
+    photoSlug: "agniveer-army-airforce-photo-resizer",
+    rules: [
+      "Sign on plain white paper with black ink.",
+      "Keep file size between 10KB and 20KB."
+    ]
+  },
+  {
+    slug: "parivahan-driving-license-signature-resizer",
+    examName: "Parivahan Driving License (Sarathi)",
+    title: "Parivahan Driving License Signature Resizer Under 20KB (200 × 100 px)",
+    description: "Resize signature under 20KB for Sarathi Parivahan Learner and Driving License applications.",
+    widthPx: 200,
+    heightPx: 100,
+    dimensionLabel: "200 × 100 pixels",
+    minKb: 5,
+    maxKb: 20,
+    targetKb: 14,
+    photoSlug: "parivahan-driving-license-photo-resizer",
+    rules: [
+      "Sarathi Parivahan rejects signature images above 20KB.",
+      "Clean white background without gray shadows."
+    ]
+  },
+  {
+    slug: "resize-signature-to-15kb",
+    examName: "15KB Signature Compressor",
+    title: "Resize Signature to 15KB Online Free (Exact KB Target)",
+    description: "Compress any scanned or mobile signature photo to exact 15KB without losing ink sharpness.",
+    widthPx: 300,
+    heightPx: 120,
+    dimensionLabel: "300 × 120 px",
+    minKb: 5,
+    maxKb: 15,
+    targetKb: 13,
+    photoSlug: "resize-photo-to-20kb",
+    rules: [
+      "Output guaranteed under 15KB.",
+      "Includes automatic white background cleaner."
+    ]
+  },
+  {
+    slug: "resize-signature-to-30kb",
+    examName: "30KB Signature Compressor",
+    title: "Resize Signature to 30KB Online Free for NTA & State Forms",
+    description: "Shrink signature image cleanly under 30KB for NEET, JEE, CUET, and State PSC portals.",
+    widthPx: 350,
+    heightPx: 150,
+    dimensionLabel: "350 × 150 px",
+    minKb: 10,
+    maxKb: 30,
+    targetKb: 22,
+    photoSlug: "resize-photo-to-50kb",
+    rules: [
+      "Output compressed cleanly under 30KB.",
+      "100% browser-based privacy."
+    ]
   }
 ];
